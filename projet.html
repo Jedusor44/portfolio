@@ -65,7 +65,7 @@
         </div>
 
         <div class="mt-12 rounded-3xl overflow-hidden bg-slate-100 border border-slate-200">
-          <img id="project-image" src="" alt="" class="w-full aspect-[16/9] object-cover" />
+          <img id="project-image" src="" alt="" class="w-full h-[220px] sm:h-[260px] lg:h-[300px] object-cover object-[50%_20%]" />
         </div>
       </div>
     </section>
@@ -110,7 +110,7 @@
         <aside class="lg:col-span-5">
           <div class="rounded-3xl bg-[#0C3345] p-8 text-white">
             <p class="text-xs uppercase tracking-wider font-bold text-[#BEEFF9]">Point de vue</p>
-            <p id="project-point" class="text-lg leading-relaxed mt-4"></p>
+            <p id="project-point" class="text-white leading-relaxed mt-4"></p>
           </div>
         </aside>
       </div>
@@ -119,7 +119,9 @@
     <section class="py-16 px-4 sm:px-6 lg:px-8">
       <div class="max-w-6xl mx-auto">
         <h2 class="font-editorial italic text-3xl sm:text-4xl font-bold text-slate-900">Galerie de visuels</h2>
-        <div id="project-gallery" class="mt-8 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 auto-rows-[210px] sm:auto-rows-[240px]"></div>
+        <div class="mt-8 p-3 sm:p-4 rounded-3xl bg-[#0C3345]/95">
+          <div id="project-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:auto-rows-[190px]"></div>
+        </div>
       </div>
     </section>
 
@@ -143,10 +145,10 @@
     </section>
 
     <section class="py-16 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-6xl mx-auto rounded-3xl bg-[#0C3345] py-14 sm:py-20 px-6 sm:px-10 lg:px-14 text-white text-center">
+      <div class="max-w-6xl mx-auto rounded-3xl bg-[#0C3345] py-8 sm:py-10 lg:py-12 px-6 sm:px-10 lg:px-14 text-white text-center">
         <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold bg-[#BEEFF9] text-[#007796]">Un projet en tête ? Discutons-en</span>
-        <h2 class="font-editorial italic text-3xl sm:text-4xl font-bold mt-6">Parlons de votre prochain projet.</h2>
-        <a href="index.html#contact" class="inline-flex mt-8 px-6 py-3.5 rounded-2xl bg-[#BEEFF9] text-[#0C3345] font-semibold hover:bg-white transition-colors">Me contacter</a>
+        <h2 class="font-editorial italic text-3xl sm:text-4xl font-bold mt-4 sm:mt-5">Parlons de votre prochain projet.</h2>
+        <a href="index.html#contact" class="inline-flex mt-4 sm:mt-5 px-6 py-3.5 rounded-2xl bg-[#BEEFF9] text-[#0C3345] font-semibold hover:bg-white transition-colors">Me contacter</a>
       </div>
     </section>
   </main>
@@ -236,14 +238,15 @@
     document.getElementById('project-point').textContent = project.point;
     document.getElementById('project-tags').innerHTML = project.tags.map(tag => `<span class="px-3 py-1 rounded-xl text-xs font-medium bg-transparent border border-[#35A8CA] text-[#0C3345]">${tag}</span>`).join('');
     const galleryLayouts = [
-      'md:col-span-7 md:row-span-2',
-      'md:col-span-5 md:row-span-1',
-      'md:col-span-5 md:row-span-1',
-      'md:col-span-6',
-      'md:col-span-6'
+      'lg:col-span-1 lg:row-span-2',
+      'lg:col-span-1 lg:row-span-1',
+      'lg:col-span-2 lg:row-span-1',
+      'lg:col-span-2 lg:row-span-1',
+      'lg:col-span-1 lg:row-span-2',
+      'lg:col-span-1 lg:row-span-1'
     ];
     document.getElementById('project-gallery').innerHTML = project.gallery.map((image, galleryIndex) => `
-      <div class="${galleryLayouts[galleryIndex]} relative rounded-2xl sm:rounded-3xl overflow-hidden bg-[#F4F8FA] border border-slate-200">
+      <div class="${galleryLayouts[galleryIndex]} relative rounded-2xl overflow-hidden bg-[#F4F8FA] border border-slate-200">
         <img src="${image}" alt="Planche ${galleryIndex + 1} du projet ${project.title}" class="w-full h-full object-cover ${galleryIndex === 4 ? 'object-top' : ''}" onerror="this.style.display='none';this.parentElement.classList.add('flex','items-center','justify-center');this.parentElement.innerHTML='<span class=\\\"text-sm font-semibold text-[#0C3345]\\\">Planche ${galleryIndex + 1}</span>';" />
         <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-white/90 text-xs font-medium text-[#0C3345]">Planche ${galleryIndex + 1}</span>
       </div>
