@@ -132,10 +132,34 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
         <!-- Colonne Texte -->
-        <div class="lg:col-span-12 space-y-6 reveal">
+        <div class="lg:col-span-7 space-y-6 reveal">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-50  text-brand-700  border border-brand-200/70 ">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             Disponible
+          </div>
+
+          <!-- Colonne Visuel / Avatar Épuré -->
+          <div class="lg:col-span-5 reveal">
+            <div class="relative mx-auto max-w-sm">
+              <div class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-brand-500/20 via-purple-500/10 to-emerald-500/20 blur-xl"></div>
+              <div class="relative rounded-3xl bg-white border border-slate-200 p-6 shadow-xl">
+                <div class="aspect-[4/4] rounded-2xl overflow-hidden bg-slate-100 mb-5">
+                  <img
+                    src="./portrait-hero.jpg"
+                    onerror="this.onerror=null;this.src='https://placehold.co/600x600/007796/ffffff?text=Baptiste+Le+Tutour'"
+                    alt="Baptiste Le Tutour"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="font-display font-bold text-slate-900">Nantes & Remote</p>
+                    <p class="text-sm text-slate-500">UI Designer & Directeur Artistique</p>
+                  </div>
+                  <span class="px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700">UI + DA</span>
+                </div>
+              </div>
+            </div>
           </div>
 
           <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900  leading-[1.12]">
@@ -259,16 +283,16 @@
           <!-- Valeurs en 3 points -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
             <div class="p-4 rounded-2xl bg-white  border border-slate-200 ">
-              <p class="font-display font-bold text-slate-900 ">Clarté</p>
-              <p class="text-xs text-slate-500  mt-1">Des interfaces lisibles et sans superflu.</p>
+              <p class="font-display font-bold text-slate-900 ">Architecture d'interface</p>
+              <p class="text-xs text-slate-500  mt-1">Hiérarchie, densité maîtrisée et lecture immédiate sur écrans complexes.</p>
             </div>
             <div class="p-4 rounded-2xl bg-white  border border-slate-200 ">
-              <p class="font-display font-bold text-slate-900 ">Pragmatisme</p>
-              <p class="text-xs text-slate-500  mt-1">Livrer vite, tester tôt, itérer utilement.</p>
+              <p class="font-display font-bold text-slate-900 ">Culture de marque</p>
+              <p class="text-xs text-slate-500  mt-1">Identité, rythme typo et exigence éditoriale hérités du print et du retail.</p>
             </div>
             <div class="p-4 rounded-2xl bg-white  border border-slate-200 ">
-              <p class="font-display font-bold text-slate-900 ">Transparence</p>
-              <p class="text-xs text-slate-500  mt-1">Un suivi clair à chaque étape du projet.</p>
+              <p class="font-display font-bold text-slate-900 ">Accessibilité & rigueur</p>
+              <p class="text-xs text-slate-500  mt-1">Contrastes, hiérarchie et états limites pensés dès la maquette, pas après.</p>
             </div>
           </div>
         </div>
@@ -564,44 +588,38 @@
     const projectsData = [
       {
         id: 1,
-        title: "Refonte SaaS Kinetic.io",
-        category: "Design",
-        summary: "Nouvelle architecture produit et Design System complet pour une plateforme d'analyse RH.",
-        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
-        tags: ["Design System", "Figma", "+38% activation"],
-        client: "Kinetic.io (Startup B2B)",
-        year: "2026",
-        context: "L'application souffrait d'une courbe d'apprentissage complexe et d'un fort taux d'abandon dès la première semaine d'essai.",
-        solution: "Conception d'un parcours d'onboarding guidé en 3 étapes, création d'une bibliothèque de 65 composants Figma et simplification des tableaux de bord.",
-        impact: "+38 % d'utilisateurs actifs à 30 jours et réduction de 45 % des tickets liés à la prise en main.",
+        title: "Bouygues Telecom",
+        category: "UI & Contenu",
+        summary: "Déclinaison d'interfaces digitales, landing pages et contenus pour l'écosystème web et e-commerce de Bouygues Telecom, avec exigence d'accessibilité.",
+        image: "./azert.png",
+        tags: ["Création de contenu", "Landing pages", "Templatisation", "Accessibilité", "Veille graphique"],
+        client: "Bouygues Telecom",
+        year: "2025",
+        fullText: "Acteur majeur des télécommunications en France, Bouygues Telecom accompagne plus de 28 millions de clients à travers ses services mobiles, fixe et fibre. L’entreprise se distingue par une stratégie axée sur l'innovation et une expérience client digitale premium. Opérant dans un secteur ultra-concurrentiel, la marque impose des standards de qualité visuelle et d’accessibilité élevés sur l'ensemble de ses interfaces vitrines et e-commerce. Traduire les enjeux marketing en concepts visuels percutants. Concevoir et décliner l'identité visuelle sur l'ensemble de l'écosystème digital. Bouygues Telecom voit un enjeu important dans ce périmètre grandissant, c’est pourquoi j’accompagne dans l’organisation et dans l’optimisation de ce périmètre grandissant.",
         link: "#"
       },
       {
         id: 2,
-        title: "Boutique Éco-Responsable Maison Verte",
-        category: "Web",
-        summary: "Site e-commerce ultra-rapide et éco-conçu avec tunnel d'achat simplifié sur mobile.",
-        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
-        tags: ["UI Design", "E-commerce", "Mobile"],
-        client: "Maison Verte",
+        title: "Maisons Du Monde",
+        category: "DA & Retail",
+        summary: "Création et déclinaison de visuels print et digitaux pour événementialiser les collections et temps forts commerciaux selon la charte.",
+        image: "./azerd.png",
+        tags: ["Création de contenu", "Vitrophanie", "Templatisation", "Communiqué de presse", "Moodboard"],
+        client: "Maisons Du Monde",
         year: "2025",
-        context: "72 % du trafic provenait du mobile mais le site existant était lent et pénalisait le taux de transformation.",
-        solution: "Développement d'une interface légère orientée mobile-first, optimisation des médias et panier latéral instantané.",
-        impact: "Temps de chargement divisé par 3 et hausse de 24 % du panier moyen sur mobile.",
+        fullText: "Maisons du Monde est un acteur fort du marché de l’ameublement et de la décoration. La marque propose de nombreuses collections sur leur site et en magasin, en suivant des périodes spécifiques et attractives tout au long de l’année. La mission consiste à réaliser du contenu visuel afin d'événementialiser ces animations commerciales et d’optimiser leur conception tout en prenant en compte leur charte graphique pour assurer la cohérence et la qualité dans les déploiements.",
         link: "#"
       },
       {
         id: 3,
-        title: "Portail Patient Nova Santé",
-        category: "Stratégie",
-        summary: "Cadrage UX et prototypage d'un espace de prise de rendez-vous et suivi médical accessible.",
-        image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80",
-        tags: ["Audit UX", "Accessibilité", "Prototypage"],
-        client: "Groupe Nova Santé",
+        title: "Projets fictifs",
+        category: "Rebranding",
+        summary: "Rebranding et exploration d'une nouvelle direction artistique pour la homepage de « Plantes pour tous » et « FC Nantes ».",
+        image: "./azera.png",
+        tags: ["Interface", "Accessibilité", "Direction artistique", "Templatisation"],
+        client: "Projets fictifs",
         year: "2025",
-        context: "Le groupe souhaitait unifier 4 portails régionaux tout en garantissant l'accessibilité aux publics seniors.",
-        solution: "Interviews auprès de 25 patients, définition d'une arborescence unifiée et tests utilisateurs sur prototype haute fidélité.",
-        impact: "92 % de réussite aux tests de prise de rendez-vous sans assistance dès la première version.",
+        fullText: "Rebranding, imaginer une nouvelle DA pour la homepage du site \"Plantes pour tous\" et \"FC Nantes\".",
         link: "#"
       },
     ];
@@ -617,13 +635,13 @@
      */
     function renderProjects() {
       projectsGrid.innerHTML = projectsData.map(project => `
-        <article class="group rounded-3xl bg-white  border border-slate-200  overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+        <article class="group h-full rounded-3xl bg-white  border border-slate-200  overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
           <!-- Visuel du projet -->
           <div class="relative aspect-[16/10] overflow-hidden bg-slate-100 ">
             <img 
               src="${project.image}" 
-              onerror="this.src='https://placehold.co/800x500/4f46e5/ffffff?text=${encodeURIComponent(project.title)}'"
-              alt="${project.title}" 
+              onerror="this.onerror=null;this.src='https://placehold.co/800x500/007796/ffffff?text=${encodeURIComponent(project.title)}'"
+              alt="Visuel du projet ${project.title}"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
             <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/90  text-slate-900  backdrop-blur-sm">
@@ -637,7 +655,7 @@
               <h3 class="font-display text-xl font-bold text-slate-900  group-hover:text-brand-600  transition-colors">
                 ${project.title}
               </h3>
-              <p class="text-sm text-slate-600  mt-2.5 leading-relaxed">
+              <p class="text-sm text-slate-600  mt-2.5 leading-relaxed line-clamp-4">
                 ${project.summary}
               </p>
             </div>
@@ -690,25 +708,15 @@
           <div class="aspect-[16/9] rounded-2xl overflow-hidden bg-slate-100 ">
             <img 
               src="${project.image}" 
-              onerror="this.src='https://placehold.co/800x450/4f46e5/ffffff?text=${encodeURIComponent(project.title)}'"
-              alt="${project.title}" 
+              onerror="this.onerror=null;this.src='https://placehold.co/800x450/007796/ffffff?text=${encodeURIComponent(project.title)}'"
+              alt="Visuel détaillé du projet ${project.title}"
               class="w-full h-full object-cover"
             />
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="p-4 rounded-2xl bg-slate-50 ">
-              <p class="text-xs font-bold uppercase tracking-wider text-slate-500 ">Contexte</p>
-              <p class="text-sm text-slate-700  mt-1.5 leading-relaxed">${project.context}</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-50 ">
-              <p class="text-xs font-bold uppercase tracking-wider text-slate-500 ">Solution</p>
-              <p class="text-sm text-slate-700  mt-1.5 leading-relaxed">${project.solution}</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-brand-50  border border-brand-200/60 ">
-              <p class="text-xs font-bold uppercase tracking-wider text-brand-700 ">Impact</p>
-              <p class="text-sm font-medium text-slate-900  mt-1.5 leading-relaxed">${project.impact}</p>
-            </div>
+          <div class="p-5 rounded-2xl bg-slate-50 ">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500 ">Présentation</p>
+            <p class="text-sm text-slate-700  mt-1.5 leading-relaxed">${project.fullText}</p>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
