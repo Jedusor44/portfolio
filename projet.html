@@ -119,19 +119,25 @@
     <section class="py-16 px-4 sm:px-6 lg:px-8">
       <div class="max-w-6xl mx-auto">
         <h2 class="font-editorial italic text-3xl sm:text-4xl font-bold text-slate-900">Galerie de visuels</h2>
-        <div id="project-gallery" class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        <div id="project-gallery" class="mt-8 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 auto-rows-[210px] sm:auto-rows-[240px]"></div>
       </div>
     </section>
 
     <section class="py-16 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-stretch justify-between gap-4">
-        <a id="project-prev" href="#" class="flex-1 p-6 rounded-2xl bg-white border border-slate-200 hover:border-[#35A8CA] transition-colors">
-          <span class="text-xs uppercase tracking-wider text-slate-500">Projet précédent</span>
-          <span id="project-prev-title" class="block mt-2 font-display font-bold text-slate-900"></span>
+      <div class="max-w-6xl mx-auto flex items-center justify-between gap-6 border-t border-slate-200 pt-6">
+        <a id="project-prev" href="#" class="group inline-flex items-center gap-3 text-[#0C3345] hover:text-[#35A8CA] transition-colors">
+          <span aria-hidden="true" class="text-xl">←</span>
+          <span>
+            <span class="block text-xs uppercase tracking-wider text-slate-500">Projet précédent</span>
+            <span id="project-prev-title" class="block mt-1 font-display font-bold"></span>
+          </span>
         </a>
-        <a id="project-next" href="#" class="flex-1 p-6 rounded-2xl bg-white border border-slate-200 hover:border-[#35A8CA] transition-colors sm:text-right">
-          <span class="text-xs uppercase tracking-wider text-slate-500">Projet suivant</span>
-          <span id="project-next-title" class="block mt-2 font-display font-bold text-slate-900"></span>
+        <a id="project-next" href="#" class="group inline-flex items-center gap-3 text-right text-[#0C3345] hover:text-[#35A8CA] transition-colors">
+          <span>
+            <span class="block text-xs uppercase tracking-wider text-slate-500">Projet suivant</span>
+            <span id="project-next-title" class="block mt-1 font-display font-bold"></span>
+          </span>
+          <span aria-hidden="true" class="text-xl">→</span>
         </a>
       </div>
     </section>
@@ -169,7 +175,7 @@
         approach: 'Traduire les enjeux marketing en concepts visuels percutants, puis concevoir et décliner l’identité visuelle sur l’ensemble de l’écosystème digital. La démarche privilégie la lisibilité, la cohérence de marque et des systèmes de templates réutilisables.',
         impact: 'Organisation et optimisation d’un périmètre grandissant, avec une meilleure cohérence entre les interfaces vitrines, les contenus éditoriaux et les parcours e-commerce.',
         point: 'Une interface fiable se construit dans le détail : hiérarchie, accessibilité, rythme visuel et capacité de déclinaison.',
-        gallery: ['./azert.png', './visuel-carre-hero.png']
+        gallery: ['./azert.png', './azert.png', './azerd.png', './azera.png', './visuel-carre-hero.png']
       },
       {
         slug: 'maisons-du-monde',
@@ -186,7 +192,7 @@
         approach: 'Créer des contenus visuels capables d’événementialiser les animations commerciales tout en respectant la charte graphique. La conception articule identité de marque, storytelling produit et contraintes de déploiement.',
         impact: 'Des supports cohérents et adaptés aux différents points de contact, avec une meilleure rapidité de production et une qualité constante en magasin comme sur les supports digitaux.',
         point: 'Le retail demande une direction artistique capable de rester reconnaissable, tout en s’adaptant au rythme des collections.',
-        gallery: ['./azerd.png', './logo mdm.png']
+        gallery: ['./azerd.png', './azerd.png', './azert.png', './azera.png', './logo mdm.png']
       },
       {
         slug: 'projets-fictifs',
@@ -203,7 +209,7 @@
         approach: 'Analyser les codes existants, proposer une nouvelle signature visuelle, puis décliner les principes sur une homepage structurée, lisible et adaptée aux usages numériques.',
         impact: 'Deux pistes créatives permettant de tester des territoires graphiques distincts tout en conservant une exigence d’interface, d’accèsibilité et de cohérence.',
         point: 'Le rebranding doit créer une différence nette sans perdre la lisibilité ni la force du territoire de marque.',
-        gallery: ['./azera.png', './visuel-carre-hero.png']
+        gallery: ['./azera.png', './azera.png', './azert.png', './azerd.png', './visuel-carre-hero.png']
       }
     ];
 
@@ -229,9 +235,17 @@
     document.getElementById('project-impact').textContent = project.impact;
     document.getElementById('project-point').textContent = project.point;
     document.getElementById('project-tags').innerHTML = project.tags.map(tag => `<span class="px-3 py-1 rounded-xl text-xs font-medium bg-transparent border border-[#35A8CA] text-[#0C3345]">${tag}</span>`).join('');
+    const galleryLayouts = [
+      'md:col-span-7 md:row-span-2',
+      'md:col-span-5 md:row-span-1',
+      'md:col-span-5 md:row-span-1',
+      'md:col-span-6',
+      'md:col-span-6'
+    ];
     document.getElementById('project-gallery').innerHTML = project.gallery.map((image, galleryIndex) => `
-      <div class="rounded-3xl overflow-hidden bg-slate-100 border border-slate-200">
-        <img src="${image}" alt="Planche ${galleryIndex + 1} du projet ${project.title}" class="w-full aspect-[4/3] object-cover" />
+      <div class="${galleryLayouts[galleryIndex]} relative rounded-2xl sm:rounded-3xl overflow-hidden bg-[#F4F8FA] border border-slate-200">
+        <img src="${image}" alt="Planche ${galleryIndex + 1} du projet ${project.title}" class="w-full h-full object-cover ${galleryIndex === 4 ? 'object-top' : ''}" onerror="this.style.display='none';this.parentElement.classList.add('flex','items-center','justify-center');this.parentElement.innerHTML='<span class=\\\"text-sm font-semibold text-[#0C3345]\\\">Planche ${galleryIndex + 1}</span>';" />
+        <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-white/90 text-xs font-medium text-[#0C3345]">Planche ${galleryIndex + 1}</span>
       </div>
     `).join('');
     document.getElementById('project-prev').href = `projet.html?slug=${previous.slug}`;
