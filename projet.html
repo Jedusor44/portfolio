@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projet — Baptiste Le Tutour</title>
+  <meta name="description" content="Étude de projet de Baptiste Le Tutour, UI Designer et Directeur Artistique." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            editorial: ['Instrument Serif', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root { --bg-primary: #f8fafc; }
+    body { background: var(--bg-primary); color: #0f172a; }
+    .glass-nav { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  </style>
+</head>
+<body class="antialiased">
+  <header class="fixed top-0 inset-x-0 z-40 bg-[#F8FAFC]/95 glass-nav">
+    <div class="px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto flex items-center justify-between h-16">
+        <a href="index.html" class="font-display font-bold text-lg tracking-tight text-slate-900">Baptiste Le Tutour</a>
+        <nav class="hidden md:flex ml-auto items-center justify-end gap-6 text-sm font-medium text-slate-600" aria-label="Navigation principale">
+          <a href="index.html#projets" class="hover:text-[#007796] transition-colors">Projets</a>
+          <a href="index.html#clients" class="hover:text-[#007796] transition-colors">Clients</a>
+          <a href="index.html#qui-suis-je" class="hover:text-[#007796] transition-colors">Qui suis-je ?</a>
+          <a href="index.html#competences" class="hover:text-[#007796] transition-colors">Compétences</a>
+          <a href="index.html#outils" class="hover:text-[#007796] transition-colors">Outils</a>
+          <a href="index.html#contact" class="px-4 py-2 rounded-xl bg-[#0C3345] text-white hover:bg-[#007796] transition-colors duration-200 font-semibold">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="pt-28 sm:pt-36 pb-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <a href="index.html#projets" class="inline-flex items-center gap-2 text-sm font-semibold text-[#0C3345] hover:text-[#007796] transition-colors">
+          <span aria-hidden="true">←</span> Retour aux projets
+        </a>
+
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+          <div class="lg:col-span-8">
+            <div id="project-tags" class="flex flex-wrap gap-2 mb-5"></div>
+            <h1 id="project-title" class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900"></h1>
+            <p id="project-summary" class="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-3xl mt-5"></p>
+          </div>
+          <div class="lg:col-span-4 text-sm text-slate-500 lg:text-right">
+            <p id="project-category"></p>
+            <p id="project-year" class="mt-1"></p>
+          </div>
+        </div>
+
+        <div class="mt-12 rounded-3xl overflow-hidden bg-slate-100 border border-slate-200">
+          <img id="project-image" src="" alt="" class="w-full aspect-[16/9] object-cover" />
+        </div>
+      </div>
+    </section>
+
+    <section class="py-10 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-5 rounded-2xl bg-white border border-slate-200">
+          <p class="text-xs uppercase tracking-wider font-bold text-slate-500">Rôle</p>
+          <p id="meta-role" class="mt-2 font-semibold text-slate-900"></p>
+        </div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200">
+          <p class="text-xs uppercase tracking-wider font-bold text-slate-500">Client / contexte</p>
+          <p id="meta-client" class="mt-2 font-semibold text-slate-900"></p>
+        </div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200">
+          <p class="text-xs uppercase tracking-wider font-bold text-slate-500">Année / durée</p>
+          <p id="meta-year" class="mt-2 font-semibold text-slate-900"></p>
+        </div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200">
+          <p class="text-xs uppercase tracking-wider font-bold text-slate-500">Livrables</p>
+          <p id="meta-deliverables" class="mt-2 font-semibold text-slate-900"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <article class="lg:col-span-7 space-y-10">
+          <div>
+            <h2 class="font-editorial italic text-3xl sm:text-4xl font-bold text-slate-900">Contexte & enjeu</h2>
+            <p id="project-context" class="text-slate-600 leading-relaxed mt-4"></p>
+          </div>
+          <div>
+            <h2 class="font-editorial italic text-3xl sm:text-4xl font-bold text-slate-900">Démarche / Direction artistique & UX</h2>
+            <p id="project-approach" class="text-slate-600 leading-relaxed mt-4"></p>
+          </div>
+          <div>
+            <h2 class="font-editorial italic text-3xl sm:text-4xl font-bold text-slate-900">Livrables & impact</h2>
+            <p id="project-impact" class="text-slate-600 leading-relaxed mt-4"></p>
+          </div>
+        </article>
+        <aside class="lg:col-span-5">
+          <div class="rounded-3xl bg-[#0C3345] p-8 text-white">
+            <p class="text-xs uppercase tracking-wider font-bold text-[#BEEFF9]">Point de vue</p>
+            <p id="project-point" class="text-lg leading-relaxed mt-4"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="font-editorial italic text-3xl sm:text-4xl font-bold text-slate-900">Galerie de visuels</h2>
+        <div id="project-gallery" class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-stretch justify-between gap-4">
+        <a id="project-prev" href="#" class="flex-1 p-6 rounded-2xl bg-white border border-slate-200 hover:border-[#35A8CA] transition-colors">
+          <span class="text-xs uppercase tracking-wider text-slate-500">Projet précédent</span>
+          <span id="project-prev-title" class="block mt-2 font-display font-bold text-slate-900"></span>
+        </a>
+        <a id="project-next" href="#" class="flex-1 p-6 rounded-2xl bg-white border border-slate-200 hover:border-[#35A8CA] transition-colors sm:text-right">
+          <span class="text-xs uppercase tracking-wider text-slate-500">Projet suivant</span>
+          <span id="project-next-title" class="block mt-2 font-display font-bold text-slate-900"></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto rounded-3xl bg-[#0C3345] py-14 sm:py-20 px-6 sm:px-10 lg:px-14 text-white text-center">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold bg-[#BEEFF9] text-[#007796]">Un projet en tête ? Discutons-en</span>
+        <h2 class="font-editorial italic text-3xl sm:text-4xl font-bold mt-6">Parlons de votre prochain projet.</h2>
+        <a href="index.html#contact" class="inline-flex mt-8 px-6 py-3.5 rounded-2xl bg-[#BEEFF9] text-[#0C3345] font-semibold hover:bg-white transition-colors">Me contacter</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+      <p>© 2026 Baptiste Le Tutour. Tous droits réservés.</p>
+      <a href="index.html" class="font-medium text-slate-700 hover:text-[#007796] transition-colors">Retour à l'accueil</a>
+    </div>
+  </footer>
+
+  <script>
+    const projects = [
+      {
+        slug: 'bouygues-telecom',
+        title: 'Bouygues Telecom',
+        category: 'UI & Contenu',
+        summary: 'Déclinaison d’interfaces digitales, landing pages et contenus pour l’écosystème web et e-commerce de Bouygues Telecom, avec exigence d’accèsibilité.',
+        image: './azert.png',
+        tags: ['Création de contenu', 'Landing pages', 'Templatisation', 'Accessibilité', 'Veille graphique'],
+        role: 'UI Designer & Directeur artistique',
+        client: 'Bouygues Telecom — Écosystème web & e-commerce',
+        year: '2025 — mission en cours',
+        deliverables: 'Landing pages, templates, contenus UI',
+        context: 'Acteur majeur des télécommunications en France, Bouygues Telecom accompagne plus de 28 millions de clients à travers ses services mobiles, fixe et fibre. Le périmètre digital exige une qualité visuelle constante, une accessibilité élevée et une déclinaison rapide des contenus.',
+        approach: 'Traduire les enjeux marketing en concepts visuels percutants, puis concevoir et décliner l’identité visuelle sur l’ensemble de l’écosystème digital. La démarche privilégie la lisibilité, la cohérence de marque et des systèmes de templates réutilisables.',
+        impact: 'Organisation et optimisation d’un périmètre grandissant, avec une meilleure cohérence entre les interfaces vitrines, les contenus éditoriaux et les parcours e-commerce.',
+        point: 'Une interface fiable se construit dans le détail : hiérarchie, accessibilité, rythme visuel et capacité de déclinaison.',
+        gallery: ['./azert.png', './visuel-carre-hero.png']
+      },
+      {
+        slug: 'maisons-du-monde',
+        title: 'Maisons du Monde',
+        category: 'DA & Retail',
+        summary: 'Création et déclinaison de visuels print et digitaux pour événementialiser les collections et temps forts commerciaux selon la charte.',
+        image: './azerd.png',
+        tags: ['Retail', 'Création de contenu', 'Moodboard', 'Vitrophanie', 'Communiqué de presse'],
+        role: 'Directeur artistique & Designer graphique',
+        client: 'Maisons du Monde — Retail & communication',
+        year: '2025 — mission ponctuelle',
+        deliverables: 'Vitrophanies, moodboards, communiqués, supports retail',
+        context: 'Maisons du Monde propose de nombreuses collections en magasin et sur son site, organisées autour de périodes commerciales attractives tout au long de l’année.',
+        approach: 'Créer des contenus visuels capables d’événementialiser les animations commerciales tout en respectant la charte graphique. La conception articule identité de marque, storytelling produit et contraintes de déploiement.',
+        impact: 'Des supports cohérents et adaptés aux différents points de contact, avec une meilleure rapidité de production et une qualité constante en magasin comme sur les supports digitaux.',
+        point: 'Le retail demande une direction artistique capable de rester reconnaissable, tout en s’adaptant au rythme des collections.',
+        gallery: ['./azerd.png', './logo mdm.png']
+      },
+      {
+        slug: 'projets-fictifs',
+        title: 'Projets fictifs',
+        category: 'Rebranding',
+        summary: 'Rebranding et exploration d’une nouvelle direction artistique pour la homepage de « Plantes pour tous » et « FC Nantes ».',
+        image: './azera.png',
+        tags: ['Rebranding', 'Interface', 'Accessibilité', 'Direction artistique'],
+        role: 'UI Designer & Directeur artistique',
+        client: 'Projets fictifs — Exploration créative',
+        year: '2025 — exercice créatif',
+        deliverables: 'Concepts de rebranding, homepages, planches',
+        context: 'Une exploration de rebranding destinée à imaginer une nouvelle direction artistique pour les homepages de « Plantes pour tous » et « FC Nantes ».',
+        approach: 'Analyser les codes existants, proposer une nouvelle signature visuelle, puis décliner les principes sur une homepage structurée, lisible et adaptée aux usages numériques.',
+        impact: 'Deux pistes créatives permettant de tester des territoires graphiques distincts tout en conservant une exigence d’interface, d’accèsibilité et de cohérence.',
+        point: 'Le rebranding doit créer une différence nette sans perdre la lisibilité ni la force du territoire de marque.',
+        gallery: ['./azera.png', './visuel-carre-hero.png']
+      }
+    ];
+
+    const slug = new URLSearchParams(window.location.search).get('slug');
+    const index = Math.max(0, projects.findIndex(project => project.slug === slug));
+    const project = projects[index];
+    const previous = projects[(index - 1 + projects.length) % projects.length];
+    const next = projects[(index + 1) % projects.length];
+
+    document.title = `${project.title} — Baptiste Le Tutour`;
+    document.getElementById('project-title').textContent = project.title;
+    document.getElementById('project-summary').textContent = project.summary;
+    document.getElementById('project-category').textContent = project.category;
+    document.getElementById('project-year').textContent = project.year;
+    document.getElementById('project-image').src = project.image;
+    document.getElementById('project-image').alt = `Visuel principal du projet ${project.title}`;
+    document.getElementById('meta-role').textContent = project.role;
+    document.getElementById('meta-client').textContent = project.client;
+    document.getElementById('meta-year').textContent = project.year;
+    document.getElementById('meta-deliverables').textContent = project.deliverables;
+    document.getElementById('project-context').textContent = project.context;
+    document.getElementById('project-approach').textContent = project.approach;
+    document.getElementById('project-impact').textContent = project.impact;
+    document.getElementById('project-point').textContent = project.point;
+    document.getElementById('project-tags').innerHTML = project.tags.map(tag => `<span class="px-3 py-1 rounded-xl text-xs font-medium bg-transparent border border-[#35A8CA] text-[#0C3345]">${tag}</span>`).join('');
+    document.getElementById('project-gallery').innerHTML = project.gallery.map((image, galleryIndex) => `
+      <div class="rounded-3xl overflow-hidden bg-slate-100 border border-slate-200">
+        <img src="${image}" alt="Planche ${galleryIndex + 1} du projet ${project.title}" class="w-full aspect-[4/3] object-cover" />
+      </div>
+    `).join('');
+    document.getElementById('project-prev').href = `projet.html?slug=${previous.slug}`;
+    document.getElementById('project-prev-title').textContent = previous.title;
+    document.getElementById('project-next').href = `projet.html?slug=${next.slug}`;
+    document.getElementById('project-next-title').textContent = next.title;
+  </script>
+</body>
+</html>
