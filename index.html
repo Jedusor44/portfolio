@@ -130,7 +130,7 @@
          Personnalisez ici votre accroche, votre titre et votre photo/avatar.
     ====================================================================== -->
     <section id="presentation" class="pt-28 pb-20 sm:pt-36 sm:pb-28 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-6xl mx-auto rounded-3xl bg-[#0C3345] p-8 md:p-14 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div class="max-w-6xl mx-auto overflow-hidden rounded-3xl bg-[#0C3345] p-8 md:p-14 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         
         <!-- Colonne Texte -->
         <div class="space-y-6 reveal">
@@ -139,7 +139,7 @@
             Disponible
           </div>
 
-          <h1 class="font-hand text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.12]">
+          <h1 class="font-hand text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12]">
             UI Designer & Directeur Artistique
           </h1>
 
@@ -161,28 +161,14 @@
           </div>
         </div>
 
-        <!-- Colonne Visuel / Avatar Épuré -->
-        <div class="reveal">
-          <div class="relative ml-auto max-w-sm">
-            <div class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-brand-500/20 via-purple-500/10 to-emerald-500/20 blur-xl"></div>
-            <div class="relative rounded-3xl bg-white border border-slate-200 p-6 shadow-xl">
-              <div class="aspect-[4/4] rounded-2xl overflow-hidden bg-slate-100 mb-5">
-                <img
-                  src="./DSC07856.jpg"
-                  onerror="this.onerror=null;this.src='https://placehold.co/600x600/007796/ffffff?text=Portrait'"
-                  alt="Baptiste Le Tutour"
-                  class="w-full h-full object-cover object-[55%_25%]"
-                />
-              </div>
-              <div class="flex items-center justify-between">
-                <div>
-                  <p class="font-display font-bold text-slate-900">Nantes & Remote</p>
-                  <p class="text-sm text-slate-500">UI Designer & Directeur Artistique</p>
-                </div>
-                <span class="px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700">UI + DA</span>
-              </div>
-            </div>
-          </div>
+        <!-- Colonne Visuel plein bord -->
+        <div class="reveal h-full min-h-[320px] lg:min-h-0 -mr-8 md:-mr-14 -my-8 md:-my-14">
+          <img
+            src="./visuel-hero-blt.png"
+            onerror="this.onerror=null;this.src='https://placehold.co/900x900/0C3345/ffffff?text=Visuel+Hero'"
+            alt="Visuel de présentation de Baptiste Le Tutour"
+            class="w-full h-full object-cover object-right"
+          />
         </div>
 
       </div>
@@ -634,7 +620,7 @@
         category: "DA & Retail",
         summary: "Création et déclinaison de visuels print et digitaux pour événementialiser les collections et temps forts commerciaux selon la charte.",
         image: "./azerd.png",
-        tags: ["Retail", "Création de contenu", "Vitrophanie", "Communiqué de presse", "Moodboard"],
+        tags: ["Retail", "Création de contenu", "Moodboard", "Vitrophanie", "Communiqué de presse"],
         client: "Maisons du Monde",
         year: "2025",
         fullText: "Maisons du Monde est un acteur fort du marché de l’ameublement et de la décoration. La marque propose de nombreuses collections sur leur site et en magasin, en suivant des périodes spécifiques et attractives tout au long de l’année. La mission consiste à réaliser du contenu visuel afin d'événementialiser ces animations commerciales et d’optimiser leur conception tout en prenant en compte leur charte graphique pour assurer la cohérence et la qualité dans les déploiements.",
@@ -691,7 +677,7 @@
             <div class="mt-6 pt-4 border-slate-100  flex items-center justify-between gap-2">
               <div class="flex flex-wrap gap-1.5">
                 ${project.tags.map(tag => `
-                  <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#0C3345] text-white hover:bg-[#007796] hover:text-white transition-colors duration-200">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#DDF4FA] text-[#0C3345] hover:bg-[#BEEFF9] hover:text-[#0C3345] transition-colors duration-200">
                     ${tag}
                   </span>
                 `).join('')}
@@ -749,7 +735,7 @@
           <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
             <div class="flex flex-wrap gap-2">
               ${project.tags.map(tag => `
-                <span class="px-3 py-1 rounded-xl text-xs font-medium bg-[#0C3345] text-white hover:bg-[#007796] hover:text-white transition-colors duration-200">${tag}</span>
+                <span class="px-3 py-1 rounded-xl text-xs font-medium bg-[#DDF4FA] text-[#0C3345] hover:bg-[#BEEFF9] hover:text-[#0C3345] transition-colors duration-200">${tag}</span>
               `).join('')}
             </div>
             <a href="#contact" onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors">
