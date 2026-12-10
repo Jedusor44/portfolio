@@ -6,10 +6,10 @@
   <title>Baptiste Le Tutour — UI Designer & Directeur Artistique | Portfolio</title>
   <meta name="description" content="Portfolio de Baptiste Le Tutour, UI Designer et Directeur Artistique basé à Nantes." />
 
-  <!-- Polices Google Fonts : Inter, Plus Jakarta Sans & Caveat -->
+  <!-- Polices Google Fonts : Inter, Plus Jakarta Sans, Caveat & Instrument Serif -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS via CDN (aucune installation requise pour démarrer) -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -23,6 +23,7 @@
             sans: ['Inter', 'sans-serif'],
             display: ['Plus Jakarta Sans', 'sans-serif'],
             hand: ['Caveat', 'cursive'],
+            editorial: ['Instrument Serif', 'serif'],
           },
           colors: {
             brand: {
@@ -130,7 +131,7 @@
          Personnalisez ici votre accroche, votre titre et votre photo/avatar.
     ====================================================================== -->
     <section id="presentation" class="pt-28 pb-20 sm:pt-36 sm:pb-28 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-6xl mx-auto overflow-hidden rounded-3xl bg-[#0C3345] p-8 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
         
         <!-- Colonne Texte -->
         <div class="space-y-6 reveal">
@@ -139,11 +140,12 @@
             Disponible
           </div>
 
-          <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight whitespace-nowrap">
-            UI Designer &amp; Directeur Artistique
+          <h1 class="flex flex-wrap lg:flex-nowrap items-baseline gap-x-3 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-tight">
+            <span class="font-display whitespace-nowrap text-[#0F172A]">UI Designer</span>
+            <span class="font-editorial italic whitespace-nowrap text-[#73E4FF] drop-shadow-sm">&amp; Directeur Artistique</span>
           </h1>
 
-          <p class="text-lg sm:text-xl text-white leading-relaxed max-w-xl">
+          <p class="text-lg sm:text-xl text-[#0C3345] leading-relaxed max-w-xl">
             J’accompagne les marques de la direction artistique à la conception d’interfaces web, en conciliant identité visuelle, lisibilité et exigence d’exécution.
           </p>
 
@@ -155,7 +157,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
               </svg>
             </a>
-            <a href="#contact" class="inline-flex items-center gap-2 text-white font-semibold underline decoration-[#73E4FF] decoration-2 underline-offset-4 hover:text-[#73E4FF] transition-colors duration-200">
+            <a href="#contact" class="inline-flex items-center gap-2 text-[#0C3345] font-semibold underline decoration-[#73E4FF] decoration-2 underline-offset-4 hover:text-[#007796] transition-colors duration-200">
               Me contacter
             </a>
           </div>
