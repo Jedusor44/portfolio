@@ -227,28 +227,9 @@
     <section id="projets" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200/70 dark:border-slate-800/70 bg-white/50 dark:bg-slate-900/30">
       <div class="max-w-6xl mx-auto">
         
-        <!-- En-tête de section + Filtres -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Réalisations sélectionnées</span>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Projets récents</h2>
-          </div>
-
-          <!-- Boutons de filtre par catégorie -->
-          <div id="project-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filtrer les projets par catégorie">
-            <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 transition-all">
-              Tous
-            </button>
-            <button data-filter="Web" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
-              Web
-            </button>
-            <button data-filter="Design" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
-              Design
-            </button>
-            <button data-filter="Stratégie" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
-              Stratégie
-            </button>
-          </div>
+        <div class="mb-12 reveal">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Réalisations sélectionnées</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Projets récents</h2>
         </div>
 
         <!-- Grille des projets (générée dynamiquement par JavaScript) -->
@@ -273,52 +254,33 @@
         </div>
 
         <!-- Grille de logos stylisés / organisations accompagnées -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mb-12 reveal">
+        <div class="grid grid-cols-2 gap-4 sm:gap-6 mb-12 reveal">
           <!-- Client 1 -->
           <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center text-center hover:border-brand-500/50 transition-colors">
-            <span class="font-display font-extrabold text-xl tracking-tight text-slate-800 dark:text-slate-100">KINETIC<span class="text-brand-600">.io</span></span>
-            <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">Startup SaaS B2B</span>
+            <span class="font-display font-extrabold text-xl tracking-tight text-slate-800 dark:text-slate-100">MAISONS DU MONDE</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">Identité visuelle & signalétique</span>
           </div>
 
           <!-- Client 2 -->
           <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center text-center hover:border-brand-500/50 transition-colors">
-            <span class="font-display font-extrabold text-xl tracking-tight text-slate-800 dark:text-slate-100">MAISON VERTE</span>
-            <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">PME E-commerce</span>
-          </div>
-
-          <!-- Client 3 -->
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center text-center hover:border-brand-500/50 transition-colors">
-            <span class="font-display font-extrabold text-xl tracking-tight text-slate-800 dark:text-slate-100">NOVA SANTÉ</span>
-            <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">Groupe Médical</span>
-          </div>
-
-          <!-- Client 4 -->
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center text-center hover:border-brand-500/50 transition-colors">
-            <span class="font-display font-extrabold text-xl tracking-tight text-slate-800 dark:text-slate-100">ATELIER CIVIC</span>
-            <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">Institution & Territoire</span>
+            <span class="font-display font-extrabold text-xl tracking-tight text-slate-800 dark:text-slate-100">BOUYGUES TELECOM</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">Design UI & expérience digitale</span>
           </div>
         </div>
 
         <!-- Encart Témoignage Client + Chiffre Clé -->
         <div class="rounded-3xl bg-slate-900 dark:bg-slate-900/90 border border-slate-800 p-8 sm:p-10 text-white grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal">
-          <div class="lg:col-span-8 space-y-4">
+          <div class="lg:col-span-12 space-y-4">
             <svg class="w-8 h-8 text-brand-400" fill="currentColor" viewBox="0 0 24 24">
               <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
             </svg>
             <p class="text-lg sm:text-xl text-slate-200 leading-relaxed font-medium">
-              « Camille a su structurer notre refonte produit en un temps record. Son double regard design et technique a permis de réduire notre temps de développement de 30 % tout en augmentant la conversion dès le premier mois. »
+              « J'ai eu le plaisir de découvrir les talents et la qualité de travail de Baptiste durant sa dernière année d'alternance auprès des équipes studio créa chez Maisons Du Monde. Baptiste est un créatif enthousiaste, appliqué et curieux de tout. Ses connaissances et son aisance technique lui permettent d'être un graphiste à l'avenir prometteur. Je le recommande activement. Sa sympathie et son optimisme à toute épreuve font de lui un collaborateur précieux. »
             </p>
             <div class="pt-1">
-              <p class="font-display font-bold text-white">Marc Delacroix</p>
-              <p class="text-sm text-slate-400">Directeur Produit — Kinetic.io</p>
+              <p class="font-display font-bold text-white">Christophe Pilate</p>
+              <p class="text-sm text-slate-400">Direction de création, stratégie de marque et innovation</p>
             </div>
-          </div>
-
-          <div class="lg:col-span-4 lg:border-l lg:border-slate-800 lg:pl-8 flex flex-col justify-center">
-            <span class="font-display text-4xl sm:text-5xl font-extrabold text-brand-400">+38 %</span>
-            <p class="text-sm text-slate-300 mt-2">
-              D'amélioration moyenne du taux d'activation utilisateur constatée sur les refontes menées en 2025-2026.
-            </p>
           </div>
         </div>
       </div>
@@ -334,13 +296,13 @@
         <div class="lg:col-span-7 space-y-6 reveal">
           <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">À propos</span>
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
-            Allier la rigueur du code à la sensibilité du design.
+            UI Designer et Directeur Artistique basé à Nantes, diplômé d'un Master en Design Graphique.
           </h2>
           <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-            Après 4 ans en agence digitale puis 3 ans au sein d'une scale-up tech, j'ai choisi d'exercer en indépendante pour accompagner directement les porteurs de projets et équipes produit sans intermédiaire.
+            J'accompagne depuis près de 4 ans des projets digitaux d'envergure, notamment en tant que Designer UI pour Bouygues Telecom chez Upgrade, avec un fort souci de cohérence de marque, d'accessibilité et de qualité d'exécution sur Figma.
           </p>
           <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-            Ma conviction est simple : une belle interface n'a de valeur que si elle résout un vrai problème utilisateur et reste maintenable techniquement. C'est pourquoi j'interviens aussi bien sur le cadrage fonctionnel que sur les maquettes Figma et l'intégration front-end.
+            Avant le digital, deux années chez Maisons du Monde m'ont forgé une culture solide de l'identité visuelle, de l'édition et de la signalétique. J'allie vision artistique et rigueur produit pour concevoir des interfaces claires, impactantes et utiles.
           </p>
 
           <!-- Valeurs en 3 points -->
@@ -397,7 +359,7 @@
       <div class="max-w-6xl mx-auto">
         <div class="max-w-2xl mb-14 reveal">
           <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Savoir-faire</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Mes pôles de compétences</h2>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Compétences</h2>
           <p class="text-slate-600 dark:text-slate-400 mt-3">
             Une approche transversale pour couvrir chaque étape clé de votre présence numérique.
           </p>
@@ -513,36 +475,36 @@
             </div>
           </div>
 
-          <!-- Outil 2 : VS Code & Copilot -->
+          <!-- Outil 2 : Photoshop -->
           <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-4 hover:border-brand-500/50 transition-colors">
             <div class="w-11 h-11 rounded-xl bg-sky-100 dark:bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center font-display font-bold shrink-0">
-              VS
+              Ps
             </div>
             <div>
-              <h3 class="font-display font-bold text-slate-900 dark:text-white">VS Code & Copilot</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Développement front-end assisté par IA</p>
+              <h3 class="font-display font-bold text-slate-900 dark:text-white">Photoshop</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Retouche, composition & création graphique</p>
             </div>
           </div>
 
-          <!-- Outil 3 : GitHub -->
+          <!-- Outil 3 : Illustrator -->
           <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-4 hover:border-brand-500/50 transition-colors">
             <div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 flex items-center justify-center font-display font-bold shrink-0">
-              GH
+              Ai
             </div>
             <div>
-              <h3 class="font-display font-bold text-slate-900 dark:text-white">GitHub</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Versionnement du code & hébergement Pages</p>
+              <h3 class="font-display font-bold text-slate-900 dark:text-white">Illustrator</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Illustration vectorielle & identité visuelle</p>
             </div>
           </div>
 
-          <!-- Outil 4 : Notion -->
+          <!-- Outil 4 : Jira -->
           <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-4 hover:border-brand-500/50 transition-colors">
             <div class="w-11 h-11 rounded-xl bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 flex items-center justify-center font-display font-bold shrink-0">
-              No
+              Ji
             </div>
             <div>
-              <h3 class="font-display font-bold text-slate-900 dark:text-white">Notion</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Documentation, suivi de projet & roadmaps</p>
+              <h3 class="font-display font-bold text-slate-900 dark:text-white">Jira</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Gestion des tâches & suivi de projet</p>
             </div>
           </div>
 
@@ -737,25 +699,10 @@
         impact: "92 % de réussite aux tests de prise de rendez-vous sans assistance dès la première version.",
         link: "#"
       },
-      {
-        id: 4,
-        title: "Application Web Atelier Civic",
-        category: "Web",
-        summary: "Plateforme de consultation citoyenne interactive avec visualisation des données locales.",
-        image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80",
-        tags: ["React", "Data Viz", "RGAA"],
-        client: "Atelier Civic",
-        year: "2025",
-        context: "Besoin d'un outil clair permettant aux habitants de proposer et voter pour des projets de quartier.",
-        solution: "Développement d'une interface cartographique fluide, filtres par thématique et tableau de bord transparent des budgets.",
-        impact: "Plus de 18 000 participations enregistrées lors de la première campagne municipale.",
-        link: "#"
-      }
     ];
 
     // Références DOM
     const projectsGrid = document.getElementById('projects-grid');
-    const filterButtons = document.querySelectorAll('.filter-btn');
     const modal = document.getElementById('project-modal');
     const modalContent = document.getElementById('modal-content');
     const closeModalBtn = document.getElementById('close-modal-btn');
@@ -763,12 +710,8 @@
     /**
      * 2. AFFICHAGE DYNAMIQUE DES CARTES PROJETS
      */
-    function renderProjects(category = 'all') {
-      const filtered = category === 'all'
-        ? projectsData
-        : projectsData.filter(p => p.category === category);
-
-      projectsGrid.innerHTML = filtered.map(project => `
+    function renderProjects() {
+      projectsGrid.innerHTML = projectsData.map(project => `
         <article class="group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
           <!-- Visuel du projet -->
           <div class="relative aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-800">
@@ -818,20 +761,6 @@
         </article>
       `).join('');
     }
-
-    // Gestion des clics sur les filtres
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach(b => {
-          b.classList.remove('bg-slate-900', 'dark:bg-white', 'text-white', 'dark:text-slate-900');
-          b.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
-        });
-        btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
-        btn.classList.add('bg-slate-900', 'dark:bg-white', 'text-white', 'dark:text-slate-900');
-
-        renderProjects(btn.dataset.filter);
-      });
-    });
 
     /**
      * 3. GESTION DE LA MODALE PROJET (Contexte / Solution / Impact)
@@ -992,7 +921,7 @@
     revealElements.forEach(el => revealObserver.observe(el));
 
     // Initialisation de la grille projets au chargement
-    renderProjects('all');
+    renderProjects();
   </script>
 </body>
 </html>
