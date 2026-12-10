@@ -6,10 +6,10 @@
   <title>Baptiste Le Tutour — UI Designer & Directeur Artistique | Portfolio</title>
   <meta name="description" content="Portfolio de Baptiste Le Tutour, UI Designer et Directeur Artistique basé à Nantes." />
 
-  <!-- Police Google Fonts : Inter & Plus Jakarta Sans pour un rendu éditorial moderne -->
+  <!-- Polices Google Fonts : Inter, Plus Jakarta Sans & Caveat -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS via CDN (aucune installation requise pour démarrer) -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -22,6 +22,7 @@
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
             display: ['Plus Jakarta Sans', 'sans-serif'],
+            hand: ['Caveat', 'cursive'],
           },
           colors: {
             brand: {
@@ -94,7 +95,7 @@
           <a href="#qui-suis-je" class="hover:text-brand-600  transition-colors">Qui suis-je ?</a>
           <a href="#competences" class="hover:text-brand-600  transition-colors">Compétences</a>
           <a href="#outils" class="hover:text-brand-600  transition-colors">Outils</a>
-          <a href="#contact" class="px-4 py-2 rounded-xl bg-[#BEEFF9] text-[#007796] hover:bg-[#007796] hover:text-white transition-colors duration-200 font-semibold">
+          <a href="#contact" class="px-4 py-2 rounded-xl bg-[#0C3345] text-white hover:bg-[#007796] hover:text-white transition-colors duration-200 font-semibold">
             Contact
           </a>
         </nav>
@@ -128,41 +129,17 @@
          2. PRÉSENTATION (Hero Section)
          Personnalisez ici votre accroche, votre titre et votre photo/avatar.
     ====================================================================== -->
-    <section id="presentation" class="pt-28 pb-20 sm:pt-36 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <section id="presentation" class="pt-28 pb-20 sm:pt-36 sm:pb-28 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         
         <!-- Colonne Texte -->
-        <div class="lg:col-span-7 space-y-6 reveal">
+        <div class="space-y-6 reveal">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-50  text-brand-700  border border-brand-200/70 ">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             Disponible
           </div>
 
-          <!-- Colonne Visuel / Avatar Épuré -->
-          <div class="lg:col-span-5 reveal">
-            <div class="relative mx-auto max-w-sm">
-              <div class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-brand-500/20 via-purple-500/10 to-emerald-500/20 blur-xl"></div>
-              <div class="relative rounded-3xl bg-white border border-slate-200 p-6 shadow-xl">
-                <div class="aspect-[4/4] rounded-2xl overflow-hidden bg-slate-100 mb-5">
-                  <img
-                    src="./portrait-hero.jpg"
-                    onerror="this.onerror=null;this.src='https://placehold.co/600x600/007796/ffffff?text=Baptiste+Le+Tutour'"
-                    alt="Baptiste Le Tutour"
-                    class="w-full h-full object-cover"
-                  />
-                </div>
-                <div class="flex items-center justify-between">
-                  <div>
-                    <p class="font-display font-bold text-slate-900">Nantes & Remote</p>
-                    <p class="text-sm text-slate-500">UI Designer & Directeur Artistique</p>
-                  </div>
-                  <span class="px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700">UI + DA</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900  leading-[1.12]">
+          <h1 class="font-hand text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 leading-[1.12]">
             UI Designer & Directeur Artistique
           </h1>
 
@@ -172,15 +149,39 @@
 
           <!-- Boutons d'action -->
           <div class="flex flex-wrap items-center gap-4 pt-2">
-            <a href="#projets" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#BEEFF9] text-[#007796] hover:bg-[#007796] hover:text-white font-semibold transition-colors duration-200">
+            <a href="#projets" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#0C3345] text-white hover:bg-[#007796] hover:text-white font-semibold transition-colors duration-200">
               Voir mes projets
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
               </svg>
             </a>
-            <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl border border-slate-300  bg-white  hover:bg-slate-50  text-slate-800  font-semibold transition-all">
+            <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#0C3345] text-white hover:bg-[#007796] hover:text-white font-semibold transition-colors duration-200">
               Me contacter
             </a>
+          </div>
+        </div>
+
+        <!-- Colonne Visuel / Avatar Épuré -->
+        <div class="reveal">
+          <div class="relative mx-auto max-w-sm">
+            <div class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-brand-500/20 via-purple-500/10 to-emerald-500/20 blur-xl"></div>
+            <div class="relative rounded-3xl bg-white border border-slate-200 p-6 shadow-xl">
+              <div class="aspect-[4/4] rounded-2xl overflow-hidden bg-slate-100 mb-5">
+                <img
+                  src="./portrait-hero.jpg"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x600/007796/ffffff?text=Baptiste+Le+Tutour'"
+                  alt="Baptiste Le Tutour"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="font-display font-bold text-slate-900">Nantes & Remote</p>
+                  <p class="text-sm text-slate-500">UI Designer & Directeur Artistique</p>
+                </div>
+                <span class="px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700">UI + DA</span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -604,7 +605,7 @@
         category: "DA & Retail",
         summary: "Création et déclinaison de visuels print et digitaux pour événementialiser les collections et temps forts commerciaux selon la charte.",
         image: "./azerd.png",
-        tags: ["Création de contenu", "Vitrophanie", "Templatisation", "Communiqué de presse", "Moodboard"],
+        tags: ["Retail", "Création de contenu", "Vitrophanie", "Communiqué de presse", "Moodboard"],
         client: "Maisons Du Monde",
         year: "2025",
         fullText: "Maisons du Monde est un acteur fort du marché de l’ameublement et de la décoration. La marque propose de nombreuses collections sur leur site et en magasin, en suivant des périodes spécifiques et attractives tout au long de l’année. La mission consiste à réaliser du contenu visuel afin d'événementialiser ces animations commerciales et d’optimiser leur conception tout en prenant en compte leur charte graphique pour assurer la cohérence et la qualité dans les déploiements.",
@@ -616,7 +617,7 @@
         category: "Rebranding",
         summary: "Rebranding et exploration d'une nouvelle direction artistique pour la homepage de « Plantes pour tous » et « FC Nantes ».",
         image: "./azera.png",
-        tags: ["Interface", "Accessibilité", "Direction artistique", "Templatisation"],
+        tags: ["Rebranding", "Interface", "Accessibilité", "Direction artistique"],
         client: "Projets fictifs",
         year: "2025",
         fullText: "Rebranding, imaginer une nouvelle DA pour la homepage du site \"Plantes pour tous\" et \"FC Nantes\".",
@@ -644,9 +645,6 @@
               alt="Visuel du projet ${project.title}"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
-            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/90  text-slate-900  backdrop-blur-sm">
-              ${project.category}
-            </span>
           </div>
 
           <!-- Contenu texte -->
@@ -664,7 +662,7 @@
             <div class="mt-6 pt-4 border-slate-100  flex items-center justify-between gap-2">
               <div class="flex flex-wrap gap-1.5">
                 ${project.tags.map(tag => `
-                  <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#BEEFF9] text-[#007796] hover:bg-[#007796] hover:text-white transition-colors duration-200">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#0C3345] text-white hover:bg-[#007796] hover:text-white transition-colors duration-200">
                     ${tag}
                   </span>
                 `).join('')}
@@ -722,7 +720,7 @@
           <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
             <div class="flex flex-wrap gap-2">
               ${project.tags.map(tag => `
-                <span class="px-3 py-1 rounded-xl text-xs font-medium bg-[#BEEFF9] text-[#007796] hover:bg-[#007796] hover:text-white transition-colors duration-200">${tag}</span>
+                <span class="px-3 py-1 rounded-xl text-xs font-medium bg-[#0C3345] text-white hover:bg-[#007796] hover:text-white transition-colors duration-200">${tag}</span>
               `).join('')}
             </div>
             <a href="#contact" onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors">
