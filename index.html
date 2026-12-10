@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camille Laurent — Product Designer & Développeuse Front-End | Portfolio</title>
+  <meta name="description" content="Portfolio de Camille Laurent : conception d'expériences numériques, design d'interface et développement web sur mesure." />
+
+  <!-- Police Google Fonts : Inter & Plus Jakarta Sans pour un rendu éditorial moderne -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN (aucune installation requise pour démarrer) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuration Tailwind pour la gestion du thème sombre et des polices -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Variables CSS personnalisées & animations subtiles au défilement -->
+  <style>
+    :root {
+      --bg-primary: #fafafa;
+      --bg-secondary: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border-color: #e2e8f0;
+      --accent-color: #4f46e5;
+    }
+
+    html.dark {
+      --bg-primary: #090d16;
+      --bg-secondary: #111827;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-color: #1e293b;
+      --accent-color: #818cf8;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Animation d'apparition fluide au défilement */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Effet verre dépoli sur la barre de navigation */
+    .glass-nav {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-600 selection:text-white">
+
+  <!-- =====================================================================
+       1. NAVIGATION FIXE EN HAUT (Desktop + Mobile + Switch Thème)
+       Astuce Copilot : Vous pouvez modifier votre nom/logo ci-dessous.
+  ====================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/80 glass-nav transition-colors">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Logo / Nom -->
+        <a href="#presentation" class="flex items-center gap-2.5 font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white">
+          <span class="w-8 h-8 rounded-xl bg-brand-600 text-white flex items-center justify-center text-sm font-extrabold shadow-sm">CL</span>
+          <span>Camille Laurent</span>
+        </a>
+
+        <!-- Liens de navigation Desktop -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300" aria-label="Navigation principale">
+          <a href="#projets" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Projets</a>
+          <a href="#clients" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Clients</a>
+          <a href="#qui-suis-je" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Qui suis-je ?</a>
+          <a href="#competences" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Compétences</a>
+          <a href="#outils" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Outils</a>
+          <a href="#contact" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-brand-600 dark:hover:bg-brand-400 dark:hover:text-slate-950 transition-colors font-semibold">
+            Contact
+          </a>
+        </nav>
+
+        <!-- Actions à droite : Bouton Thème + Menu Burger Mobile -->
+        <div class="flex items-center gap-2">
+          <!-- Bouton Changement de Thème (Clair / Sombre) -->
+          <button id="theme-toggle" type="button" aria-label="Changer le thème clair ou sombre" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <!-- Icône Soleil (affichée en mode sombre) -->
+            <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <!-- Icône Lune (affichée en mode clair) -->
+            <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <!-- Bouton Menu Mobile -->
+          <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Déroulant Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-3 pb-5 space-y-2">
+      <a href="#presentation" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Présentation</a>
+      <a href="#projets" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Projets</a>
+      <a href="#clients" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Clients accompagnés</a>
+      <a href="#qui-suis-je" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Qui suis-je ?</a>
+      <a href="#competences" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Compétences</a>
+      <a href="#outils" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Mes outils</a>
+      <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-semibold bg-brand-600 text-white text-center mt-2">Me contacter</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         2. PRÉSENTATION (Hero Section)
+         Personnalisez ici votre accroche, votre titre et votre photo/avatar.
+    ====================================================================== -->
+    <section id="presentation" class="pt-28 pb-20 sm:pt-36 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Colonne Texte -->
+        <div class="lg:col-span-7 space-y-6 reveal">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-400 border border-brand-200/70 dark:border-brand-500/20">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Disponible pour de nouvelles missions & collaborations
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+            Je conçois des produits digitaux <span class="text-brand-600 dark:text-brand-400">clairs, utiles et mémorables.</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+            <strong>Camille Laurent</strong> — Product Designer & Développeuse Front-End indépendante. J'accompagne les startups, PME et équipes produit de la stratégie UX jusqu'à l'interface en ligne.
+          </p>
+
+          <!-- Boutons d'action -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#projets" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-lg shadow-brand-600/20 transition-all">
+              Voir mes projets
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold transition-all">
+              Me contacter
+            </a>
+          </div>
+        </div>
+
+        <!-- Colonne Visuel / Avatar Épuré -->
+        <div class="lg:col-span-5 reveal">
+          <div class="relative mx-auto max-w-sm">
+            <!-- Halo décoratif discret -->
+            <div class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-brand-500/20 via-purple-500/10 to-emerald-500/20 blur-xl"></div>
+            
+            <div class="relative rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xl">
+              <!-- Remplacez l'URL de l'image ci-dessous par votre vrai portrait -->
+              <div class="aspect-[4/4] rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 mb-5">
+                <img 
+                  src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" 
+                  onerror="this.src='https://placehold.co/600x600/4f46e5/ffffff?text=Camille+Laurent'"
+                  alt="Portrait de Camille Laurent" 
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <!-- Carte synthèse sous la photo -->
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="font-display font-bold text-slate-900 dark:text-white">Basée à Nantes & Remote</p>
+                  <p class="text-sm text-slate-500 dark:text-slate-400">7 ans d'expérience produit</p>
+                </div>
+                <span class="px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                  Design + Code
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. PROJETS (Filtres dynamiques + Grille + Modale Étude de Cas)
+         Les données des projets sont centralisées dans le script JS en bas de page
+         pour faciliter l'ajout ou la modification avec GitHub Copilot.
+    ====================================================================== -->
+    <section id="projets" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200/70 dark:border-slate-800/70 bg-white/50 dark:bg-slate-900/30">
+      <div class="max-w-6xl mx-auto">
+        
+        <!-- En-tête de section + Filtres -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Réalisations sélectionnées</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Projets récents</h2>
+          </div>
+
+          <!-- Boutons de filtre par catégorie -->
+          <div id="project-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filtrer les projets par catégorie">
+            <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 transition-all">
+              Tous
+            </button>
+            <button data-filter="Web" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
+              Web
+            </button>
+            <button data-filter="Design" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
+              Design
+            </button>
+            <button data-filter="Stratégie" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
+              Stratégie
+            </button>
+          </div>
+        </div>
+
+        <!-- Grille des projets (générée dynamiquement par JavaScript) -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Les cartes projets seront injectées ici -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. CLIENTS ACCOMPAGNÉS (Logos stylisés, typologies & témoignage)
+    ====================================================================== -->
+    <section id="clients" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Confiance & Partenariats</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Clients accompagnés</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-3">
+            Des startups en phase d'amorçage aux organisations établies, j'adapte ma méthodologie aux enjeux de chaque structure.
+          </p>
+        </div>
+
+        <!-- Grille de logos stylisés / organisations accompagnées -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mb-12 reveal">
+          <!-- Client 1 -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center text-center hover:border-brand-500/50 transition-colors">
+            <span class="font-display font-extrabold text-xl tracking-tight text-slate-800 dark:text-slate-100">KINETIC<span class="text-brand-600">.io</span></span>
+            <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">Startup SaaS B2B</span>
+          </div>
+
+          <!-- Client 2 -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center text-center hover:border-brand-500/50 transition-colors">
+            <span class="font-display font-extrabold text-xl tracking-tight text-slate-800 dark:text-slate-100">MAISON VERTE</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">PME E-commerce</span>
+          </div>
+
+          <!-- Client 3 -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center text-center hover:border-brand-500/50 transition-colors">
+            <span class="font-display font-extrabold text-xl tracking-tight text-slate-800 dark:text-slate-100">NOVA SANTÉ</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">Groupe Médical</span>
+          </div>
+
+          <!-- Client 4 -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center text-center hover:border-brand-500/50 transition-colors">
+            <span class="font-display font-extrabold text-xl tracking-tight text-slate-800 dark:text-slate-100">ATELIER CIVIC</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">Institution & Territoire</span>
+          </div>
+        </div>
+
+        <!-- Encart Témoignage Client + Chiffre Clé -->
+        <div class="rounded-3xl bg-slate-900 dark:bg-slate-900/90 border border-slate-800 p-8 sm:p-10 text-white grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal">
+          <div class="lg:col-span-8 space-y-4">
+            <svg class="w-8 h-8 text-brand-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+            </svg>
+            <p class="text-lg sm:text-xl text-slate-200 leading-relaxed font-medium">
+              « Camille a su structurer notre refonte produit en un temps record. Son double regard design et technique a permis de réduire notre temps de développement de 30 % tout en augmentant la conversion dès le premier mois. »
+            </p>
+            <div class="pt-1">
+              <p class="font-display font-bold text-white">Marc Delacroix</p>
+              <p class="text-sm text-slate-400">Directeur Produit — Kinetic.io</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 lg:border-l lg:border-slate-800 lg:pl-8 flex flex-col justify-center">
+            <span class="font-display text-4xl sm:text-5xl font-extrabold text-brand-400">+38 %</span>
+            <p class="text-sm text-slate-300 mt-2">
+              D'amélioration moyenne du taux d'activation utilisateur constatée sur les refontes menées en 2025-2026.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. QUI SUIS-JE ? (Parcours, approche, valeurs et chiffres clés)
+    ====================================================================== -->
+    <section id="qui-suis-je" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200/70 dark:border-slate-800/70 bg-white/50 dark:bg-slate-900/30">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Colonne gauche : Récit personnel -->
+        <div class="lg:col-span-7 space-y-6 reveal">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">À propos</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+            Allier la rigueur du code à la sensibilité du design.
+          </h2>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            Après 4 ans en agence digitale puis 3 ans au sein d'une scale-up tech, j'ai choisi d'exercer en indépendante pour accompagner directement les porteurs de projets et équipes produit sans intermédiaire.
+          </p>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            Ma conviction est simple : une belle interface n'a de valeur que si elle résout un vrai problème utilisateur et reste maintenable techniquement. C'est pourquoi j'interviens aussi bien sur le cadrage fonctionnel que sur les maquettes Figma et l'intégration front-end.
+          </p>
+
+          <!-- Valeurs en 3 points -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <p class="font-display font-bold text-slate-900 dark:text-white">Clarté</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Des interfaces lisibles et sans superflu.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <p class="font-display font-bold text-slate-900 dark:text-white">Pragmatisme</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Livrer vite, tester tôt, itérer utilement.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <p class="font-display font-bold text-slate-900 dark:text-white">Transparence</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Un suivi clair à chaque étape du projet.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Chiffres clés -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-4 sm:gap-6 reveal">
+          <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <span class="font-display text-3xl sm:text-4xl font-extrabold text-brand-600 dark:text-brand-400">7+</span>
+            <p class="font-semibold text-slate-900 dark:text-white mt-2">Années d'expérience</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">En design produit & web</p>
+          </div>
+
+          <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <span class="font-display text-3xl sm:text-4xl font-extrabold text-brand-600 dark:text-brand-400">45+</span>
+            <p class="font-semibold text-slate-900 dark:text-white mt-2">Projets livrés</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sites, SaaS et applications</p>
+          </div>
+
+          <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <span class="font-display text-3xl sm:text-4xl font-extrabold text-brand-600 dark:text-brand-400">100%</span>
+            <p class="font-semibold text-slate-900 dark:text-white mt-2">Sur mesure</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Adapté à vos objectifs métier</p>
+          </div>
+
+          <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <span class="font-display text-3xl sm:text-4xl font-extrabold text-brand-600 dark:text-brand-400">48h</span>
+            <p class="font-semibold text-slate-900 dark:text-white mt-2">Délai de réponse</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Pour cadrer votre besoin</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. COMPÉTENCES (Organisation claire par pôles d'expertise, sans barres %)
+    ====================================================================== -->
+    <section id="competences" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-6xl mx-auto">
+        <div class="max-w-2xl mb-14 reveal">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Savoir-faire</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Mes pôles de compétences</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-3">
+            Une approche transversale pour couvrir chaque étape clé de votre présence numérique.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Pôle 1 : Stratégie & Conseil -->
+          <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow reveal">
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-3">Stratégie & Conseil</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-5 leading-relaxed">
+              Clarifier votre positionnement et définir une feuille de route réaliste orientée résultats.
+            </p>
+            <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-600"></span>Audit UX & analyse de l'existant
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-600"></span>Architecture de l'information
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-600"></span>Ateliers de cadrage & MVP
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-600"></span>Optimisation de la conversion (CRO)
+              </li>
+            </ul>
+          </div>
+
+          <!-- Pôle 2 : Conception & UX/UI -->
+          <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow reveal">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-3">Conception & UX/UI</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-5 leading-relaxed">
+              Créer des parcours fluides et des systèmes visuels cohérents sur mobile comme sur ordinateur.
+            </p>
+            <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Wireframes & prototypes interactifs
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Design Systems & composants
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Direction artistique digitale
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Accessibilité numérique (RGAA/WCAG)
+              </li>
+            </ul>
+          </div>
+
+          <!-- Pôle 3 : Développement Front-End -->
+          <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow reveal">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-3">Développement Front-End</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-5 leading-relaxed">
+              Transformer les maquettes en interfaces rapides, propres, référencées et prêtes pour la production.
+            </p>
+            <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>HTML5 sémantique, CSS3 & Tailwind
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>JavaScript moderne, React & Astro
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Performance Web & SEO technique
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Déploiement continu (Git / CI-CD)
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. MES OUTILS (Grille de badges visuels avec usage principal)
+    ====================================================================== -->
+    <section id="outils" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200/70 dark:border-slate-800/70 bg-white/50 dark:bg-slate-900/30">
+      <div class="max-w-6xl mx-auto">
+        <div class="max-w-2xl mb-14 reveal">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Environnement de travail</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Mes outils au quotidien</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-3">
+            Une sélection d'outils fiables pour concevoir, collaborer et livrer efficacement.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 reveal">
+          <!-- Outil 1 : Figma -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-4 hover:border-brand-500/50 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-purple-100 dark:bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center font-display font-bold shrink-0">
+              Fg
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-slate-900 dark:text-white">Figma</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Maquettage UI, prototypage & Design System</p>
+            </div>
+          </div>
+
+          <!-- Outil 2 : VS Code & Copilot -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-4 hover:border-brand-500/50 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-sky-100 dark:bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center font-display font-bold shrink-0">
+              VS
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-slate-900 dark:text-white">VS Code & Copilot</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Développement front-end assisté par IA</p>
+            </div>
+          </div>
+
+          <!-- Outil 3 : GitHub -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-4 hover:border-brand-500/50 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 flex items-center justify-center font-display font-bold shrink-0">
+              GH
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-slate-900 dark:text-white">GitHub</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Versionnement du code & hébergement Pages</p>
+            </div>
+          </div>
+
+          <!-- Outil 4 : Notion -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-4 hover:border-brand-500/50 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 flex items-center justify-center font-display font-bold shrink-0">
+              No
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-slate-900 dark:text-white">Notion</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Documentation, suivi de projet & roadmaps</p>
+            </div>
+          </div>
+
+          <!-- Outil 5 : Tailwind CSS -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-4 hover:border-brand-500/50 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-cyan-100 dark:bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center font-display font-bold shrink-0">
+              TW
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-slate-900 dark:text-white">Tailwind CSS</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Intégration responsive rapide et modulaire</p>
+            </div>
+          </div>
+
+          <!-- Outil 6 : Plausible / GA4 -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-4 hover:border-brand-500/50 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-amber-100 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center font-display font-bold shrink-0">
+              An
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-slate-900 dark:text-white">Analytics & Hotjar</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Mesure d'audience et analyse comportementale</p>
+            </div>
+          </div>
+
+          <!-- Outil 7 : Linear -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-4 hover:border-brand-500/50 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-indigo-100 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-display font-bold shrink-0">
+              Ln
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-slate-900 dark:text-white">Linear</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Gestion agile des sprints et tickets produit</p>
+            </div>
+          </div>
+
+          <!-- Outil 8 : Vercel -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-4 hover:border-brand-500/50 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-display font-bold shrink-0">
+              Vc
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-slate-900 dark:text-white">Vercel & Netlify</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Déploiement instantané et prévisualisations</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       8. FOOTER (Appel à l'action, Mail avec copie en 1 clic, LinkedIn, Top)
+  ====================================================================== -->
+  <footer id="contact" class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 pt-20 pb-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      
+      <!-- Bloc Appel à l'action final -->
+      <div class="rounded-3xl bg-gradient-to-br from-brand-600 to-indigo-800 p-8 sm:p-14 text-white text-center shadow-xl reveal">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold bg-white/15 text-white mb-4">
+          Un projet en tête ? Discutons-en
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight max-w-2xl mx-auto">
+          Prêt à donner vie à votre prochain produit ou site web ?
+        </h2>
+        <p class="text-indigo-100 text-base sm:text-lg max-w-xl mx-auto mt-4">
+          Écrivez-moi directement par e-mail ou connectons-nous sur LinkedIn. Réponse garantie sous 48h ouvrées.
+        </p>
+
+        <!-- Boutons Mail + Copier + LinkedIn -->
+        <div class="flex flex-wrap items-center justify-center gap-4 mt-8">
+          <!-- Bouton Envoyer un e-mail -->
+          <a href="mailto:bonjour@camille-laurent.fr" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-white text-slate-900 hover:bg-indigo-50 font-bold shadow-md transition-all">
+            <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+            </svg>
+            bonjour@camille-laurent.fr
+          </a>
+
+          <!-- Bouton Copier l'adresse e-mail -->
+          <button id="copy-email-btn" data-email="bonjour@camille-laurent.fr" type="button" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-indigo-950/50 hover:bg-indigo-950/70 border border-white/20 text-white font-semibold transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+            </svg>
+            Copier l'e-mail
+          </button>
+
+          <!-- Lien LinkedIn -->
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold transition-all">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <!-- Barre inférieure : Copyright + Retour en haut -->
+      <div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+        <p>© 2026 Camille Laurent. Tous droits réservés.</p>
+
+        <a href="#presentation" class="inline-flex items-center gap-2 font-medium text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+          Retour en haut
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODALE INTERACTIVE POUR LES DÉTAILS D'UN PROJET
+  ====================================================================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-2xl">
+      
+      <!-- Bouton Fermer -->
+      <button id="close-modal-btn" type="button" aria-label="Fermer la fenêtre" class="absolute top-5 right-5 p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <!-- Contenu injecté dynamiquement -->
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST DE CONFIRMATION (Copie de l'adresse e-mail)
+  ====================================================================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xl font-medium text-sm">
+      <svg class="w-5 h-5 text-emerald-400 dark:text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+      </svg>
+      <span>Adresse e-mail copiée dans le presse-papiers !</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT : Données des projets, Filtres, Modale, Thème & Animations
+  ====================================================================== -->
+  <script>
+    /**
+     * 1. BASE DE DONNÉES DE VOS PROJETS
+     * Modifiez facilement ce tableau pour ajouter ou éditer vos réalisations.
+     */
+    const projectsData = [
+      {
+        id: 1,
+        title: "Refonte SaaS Kinetic.io",
+        category: "Design",
+        summary: "Nouvelle architecture produit et Design System complet pour une plateforme d'analyse RH.",
+        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
+        tags: ["Design System", "Figma", "+38% activation"],
+        client: "Kinetic.io (Startup B2B)",
+        year: "2026",
+        context: "L'application souffrait d'une courbe d'apprentissage complexe et d'un fort taux d'abandon dès la première semaine d'essai.",
+        solution: "Conception d'un parcours d'onboarding guidé en 3 étapes, création d'une bibliothèque de 65 composants Figma et simplification des tableaux de bord.",
+        impact: "+38 % d'utilisateurs actifs à 30 jours et réduction de 45 % des tickets liés à la prise en main.",
+        link: "#"
+      },
+      {
+        id: 2,
+        title: "Boutique Éco-Responsable Maison Verte",
+        category: "Web",
+        summary: "Site e-commerce ultra-rapide et éco-conçu avec tunnel d'achat simplifié sur mobile.",
+        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
+        tags: ["Front-End", "Tailwind", "Score 99/100"],
+        client: "Maison Verte",
+        year: "2025",
+        context: "72 % du trafic provenait du mobile mais le site existant était lent et pénalisait le taux de transformation.",
+        solution: "Développement d'une interface légère orientée mobile-first, optimisation des médias et panier latéral instantané.",
+        impact: "Temps de chargement divisé par 3 et hausse de 24 % du panier moyen sur mobile.",
+        link: "#"
+      },
+      {
+        id: 3,
+        title: "Portail Patient Nova Santé",
+        category: "Stratégie",
+        summary: "Cadrage UX et prototypage d'un espace de prise de rendez-vous et suivi médical accessible.",
+        image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80",
+        tags: ["Audit UX", "Accessibilité", "Prototypage"],
+        client: "Groupe Nova Santé",
+        year: "2025",
+        context: "Le groupe souhaitait unifier 4 portails régionaux tout en garantissant l'accessibilité aux publics seniors.",
+        solution: "Interviews auprès de 25 patients, définition d'une arborescence unifiée et tests utilisateurs sur prototype haute fidélité.",
+        impact: "92 % de réussite aux tests de prise de rendez-vous sans assistance dès la première version.",
+        link: "#"
+      },
+      {
+        id: 4,
+        title: "Application Web Atelier Civic",
+        category: "Web",
+        summary: "Plateforme de consultation citoyenne interactive avec visualisation des données locales.",
+        image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80",
+        tags: ["React", "Data Viz", "RGAA"],
+        client: "Atelier Civic",
+        year: "2025",
+        context: "Besoin d'un outil clair permettant aux habitants de proposer et voter pour des projets de quartier.",
+        solution: "Développement d'une interface cartographique fluide, filtres par thématique et tableau de bord transparent des budgets.",
+        impact: "Plus de 18 000 participations enregistrées lors de la première campagne municipale.",
+        link: "#"
+      }
+    ];
+
+    // Références DOM
+    const projectsGrid = document.getElementById('projects-grid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const modal = document.getElementById('project-modal');
+    const modalContent = document.getElementById('modal-content');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    /**
+     * 2. AFFICHAGE DYNAMIQUE DES CARTES PROJETS
+     */
+    function renderProjects(category = 'all') {
+      const filtered = category === 'all'
+        ? projectsData
+        : projectsData.filter(p => p.category === category);
+
+      projectsGrid.innerHTML = filtered.map(project => `
+        <article class="group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+          <!-- Visuel du projet -->
+          <div class="relative aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-800">
+            <img 
+              src="${project.image}" 
+              onerror="this.src='https://placehold.co/800x500/4f46e5/ffffff?text=${encodeURIComponent(project.title)}'"
+              alt="${project.title}" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/90 dark:bg-slate-950/90 text-slate-900 dark:text-white backdrop-blur-sm">
+              ${project.category}
+            </span>
+          </div>
+
+          <!-- Contenu texte -->
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                ${project.title}
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
+                ${project.summary}
+              </p>
+            </div>
+
+            <!-- Tags & Bouton détails -->
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                ${project.tags.map(tag => `
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    ${tag}
+                  </span>
+                `).join('')}
+              </div>
+
+              <button 
+                type="button" 
+                onclick="openProjectModal(${project.id})"
+                class="shrink-0 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+                Détails
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Gestion des clics sur les filtres
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-slate-900', 'dark:bg-white', 'text-white', 'dark:text-slate-900');
+          b.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+        });
+        btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+        btn.classList.add('bg-slate-900', 'dark:bg-white', 'text-white', 'dark:text-slate-900');
+
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    /**
+     * 3. GESTION DE LA MODALE PROJET (Contexte / Solution / Impact)
+     */
+    function openProjectModal(projectId) {
+      const project = projectsData.find(p => p.id === projectId);
+      if (!project) return;
+
+      modalContent.innerHTML = `
+        <div class="space-y-6">
+          <div>
+            <div class="flex items-center gap-3 text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider">
+              <span>${project.category}</span>
+              <span>•</span>
+              <span>${project.client} (${project.year})</span>
+            </div>
+            <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-2">
+              ${project.title}
+            </h3>
+          </div>
+
+          <div class="aspect-[16/9] rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800">
+            <img 
+              src="${project.image}" 
+              onerror="this.src='https://placehold.co/800x450/4f46e5/ffffff?text=${encodeURIComponent(project.title)}'"
+              alt="${project.title}" 
+              class="w-full h-full object-cover"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Contexte</p>
+              <p class="text-sm text-slate-700 dark:text-slate-200 mt-1.5 leading-relaxed">${project.context}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Solution</p>
+              <p class="text-sm text-slate-700 dark:text-slate-200 mt-1.5 leading-relaxed">${project.solution}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-brand-50 dark:bg-brand-500/10 border border-brand-200/60 dark:border-brand-500/20">
+              <p class="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-400">Impact</p>
+              <p class="text-sm font-medium text-slate-900 dark:text-white mt-1.5 leading-relaxed">${project.impact}</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+            <div class="flex flex-wrap gap-2">
+              ${project.tags.map(tag => `
+                <span class="px-3 py-1 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${tag}</span>
+              `).join('')}
+            </div>
+            <a href="#contact" onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors">
+              Discuter d'un projet similaire
+            </a>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeProjectModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeProjectModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeProjectModal();
+      }
+    });
+
+    /**
+     * 4. THÈME CLAIR / SOMBRE (Mémorisé dans localStorage)
+     */
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const htmlElement = document.documentElement;
+
+    // Initialisation selon préférence enregistrée ou système
+    if (
+      localStorage.getItem('theme') === 'dark' ||
+      (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)
+    ) {
+      htmlElement.classList.add('dark');
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      htmlElement.classList.toggle('dark');
+      const isDark = htmlElement.classList.contains('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    /**
+     * 5. MENU MOBILE RESPONSIVE
+     */
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    /**
+     * 6. COPIE DE L'ADRESSE E-MAIL + TOAST DE CONFIRMATION
+     */
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    const toast = document.getElementById('toast');
+    let toastTimeout;
+
+    copyEmailBtn.addEventListener('click', () => {
+      const email = copyEmailBtn.dataset.email;
+
+      // Création d'un champ temporaire pour compatibilité universelle (y compris iframes)
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      // Affichage du toast
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    });
+
+    /**
+     * 7. ANIMATIONS SUBTILES AU DÉFILEMENT (IntersectionObserver)
+     */
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Initialisation de la grille projets au chargement
+    renderProjects('all');
+  </script>
+</body>
+</html>
