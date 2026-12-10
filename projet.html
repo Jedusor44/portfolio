@@ -55,7 +55,7 @@
         <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
           <div class="lg:col-span-8">
             <div id="project-tags" class="flex flex-wrap gap-2 mb-5"></div>
-            <h1 id="project-title" class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900"></h1>
+            <h1 id="project-title" class="flex items-baseline gap-x-2 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#0C3345]"></h1>
             <p id="project-summary" class="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-3xl mt-5"></p>
           </div>
           <div class="lg:col-span-4 text-sm text-slate-500 lg:text-right">
@@ -119,14 +119,12 @@
     <section class="py-16 px-4 sm:px-6 lg:px-8">
       <div class="max-w-6xl mx-auto">
         <h2 class="font-editorial italic text-3xl sm:text-4xl font-bold text-slate-900">Galerie de visuels</h2>
-        <div class="mt-8 p-3 sm:p-4 rounded-3xl bg-[#0C3345]/95">
-          <div id="project-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:auto-rows-[190px]"></div>
-        </div>
+        <div id="project-gallery" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:auto-rows-[190px]"></div>
       </div>
     </section>
 
-    <section class="py-16 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-6xl mx-auto flex items-center justify-between gap-6 border-t border-slate-200 pt-6">
+    <section class="mt-6 sm:mt-8 py-4 sm:py-5 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto flex items-center justify-between gap-6 border-t border-slate-200 pt-4 sm:pt-5">
         <a id="project-prev" href="#" class="group inline-flex items-center gap-3 text-[#0C3345] hover:text-[#35A8CA] transition-colors">
           <span aria-hidden="true" class="text-xl">←</span>
           <span>
@@ -164,7 +162,8 @@
     const projects = [
       {
         slug: 'bouygues-telecom',
-        title: 'Bouygues Telecom',
+        titlePrefix: 'Bouygues',
+        titleAccent: 'Telecom',
         category: 'UI & Contenu',
         summary: 'Déclinaison d’interfaces digitales, landing pages et contenus pour l’écosystème web et e-commerce de Bouygues Telecom, avec exigence d’accèsibilité.',
         image: './azert.png',
@@ -181,7 +180,8 @@
       },
       {
         slug: 'maisons-du-monde',
-        title: 'Maisons du Monde',
+        titlePrefix: 'Maisons du',
+        titleAccent: 'Monde',
         category: 'DA & Retail',
         summary: 'Création et déclinaison de visuels print et digitaux pour événementialiser les collections et temps forts commerciaux selon la charte.',
         image: './azerd.png',
@@ -198,7 +198,8 @@
       },
       {
         slug: 'projets-fictifs',
-        title: 'Projets fictifs',
+        titlePrefix: 'Projets',
+        titleAccent: 'fictifs',
         category: 'Rebranding',
         summary: 'Rebranding et exploration d’une nouvelle direction artistique pour la homepage de « Plantes pour tous » et « FC Nantes ».',
         image: './azera.png',
@@ -221,13 +222,16 @@
     const previous = projects[(index - 1 + projects.length) % projects.length];
     const next = projects[(index + 1) % projects.length];
 
-    document.title = `${project.title} — Baptiste Le Tutour`;
-    document.getElementById('project-title').textContent = project.title;
+    document.title = `${project.titlePrefix} ${project.titleAccent} — Baptiste Le Tutour`;
+    document.getElementById('project-title').innerHTML = `
+      <span class="font-display whitespace-nowrap">${project.titlePrefix}</span>
+      <span class="font-editorial italic whitespace-nowrap text-[#35A8CA]">${project.titleAccent}</span>
+    `;
     document.getElementById('project-summary').textContent = project.summary;
     document.getElementById('project-category').textContent = project.category;
     document.getElementById('project-year').textContent = project.year;
     document.getElementById('project-image').src = project.image;
-    document.getElementById('project-image').alt = `Visuel principal du projet ${project.title}`;
+    document.getElementById('project-image').alt = `Visuel principal du projet ${project.titlePrefix} ${project.titleAccent}`;
     document.getElementById('meta-role').textContent = project.role;
     document.getElementById('meta-client').textContent = project.client;
     document.getElementById('meta-year').textContent = project.year;
@@ -246,15 +250,14 @@
       'lg:col-span-1 lg:row-span-1'
     ];
     document.getElementById('project-gallery').innerHTML = project.gallery.map((image, galleryIndex) => `
-      <div class="${galleryLayouts[galleryIndex]} relative rounded-2xl overflow-hidden bg-[#F4F8FA] border border-slate-200">
-        <img src="${image}" alt="Planche ${galleryIndex + 1} du projet ${project.title}" class="w-full h-full object-cover ${galleryIndex === 4 ? 'object-top' : ''}" onerror="this.style.display='none';this.parentElement.classList.add('flex','items-center','justify-center');this.parentElement.innerHTML='<span class=\\\"text-sm font-semibold text-[#0C3345]\\\">Planche ${galleryIndex + 1}</span>';" />
-        <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-white/90 text-xs font-medium text-[#0C3345]">Planche ${galleryIndex + 1}</span>
+      <div class="${galleryLayouts[galleryIndex]} relative rounded-2xl overflow-hidden bg-[#F4F8FA]">
+        <img src="${image}" alt="Visuel ${galleryIndex + 1} du projet ${project.titlePrefix} ${project.titleAccent}" class="w-full h-full object-cover ${galleryIndex === 4 ? 'object-top' : ''}" onerror="this.style.display='none';this.parentElement.classList.add('flex','items-center','justify-center');this.parentElement.innerHTML='<span class=\\\"text-sm font-semibold text-[#0C3345]\\\">Visuel ${galleryIndex + 1}</span>';" />
       </div>
     `).join('');
     document.getElementById('project-prev').href = `projet.html?slug=${previous.slug}`;
-    document.getElementById('project-prev-title').textContent = previous.title;
+    document.getElementById('project-prev-title').textContent = `${previous.titlePrefix} ${previous.titleAccent}`;
     document.getElementById('project-next').href = `projet.html?slug=${next.slug}`;
-    document.getElementById('project-next-title').textContent = next.title;
+    document.getElementById('project-next-title').textContent = `${next.titlePrefix} ${next.titleAccent}`;
   </script>
 </body>
 </html>
