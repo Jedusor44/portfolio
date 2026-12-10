@@ -40,7 +40,7 @@
   <!-- Variables CSS personnalisées & animations subtiles au défilement -->
   <style>
     :root {
-      --bg-primary: #FAFAFA;
+      --bg-primary: #f8fafc;
       --bg-secondary: #ffffff;
       --text-primary: #0f172a;
       --text-secondary: #475569;
@@ -51,7 +51,6 @@
     body {
       background-color: var(--bg-primary);
       color: var(--text-primary);
-      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     /* Animation d'apparition fluide au défilement */
@@ -79,7 +78,7 @@
        1. NAVIGATION FIXE EN HAUT (Desktop + Mobile)
        Astuce Copilot : Vous pouvez modifier votre nom/logo ci-dessous.
   ====================================================================== -->
-  <header class="fixed top-0 inset-x-0 z-40 bg-[#FAFAFA]/95 glass-nav transition-colors">
+  <header class="fixed top-0 inset-x-0 z-40 bg-[#F8FAFC]/95 glass-nav transition-colors">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
         
@@ -96,7 +95,7 @@
           <a href="#qui-suis-je" class="hover:text-brand-600  transition-colors">Qui suis-je ?</a>
           <a href="#competences" class="hover:text-brand-600  transition-colors">Compétences</a>
           <a href="#outils" class="hover:text-brand-600  transition-colors">Outils</a>
-          <a href="#contact" class="px-4 py-2 rounded-xl bg-[#BEEFF9] text-[#006B87] hover:bg-[#007796] hover:text-white transition-colors duration-200 font-semibold">
+          <a href="#contact" class="px-4 py-2 rounded-xl bg-[#BEEFF9] text-[#007796] hover:bg-[#007796] hover:text-white transition-colors duration-200 font-semibold">
             Contact
           </a>
         </nav>
@@ -135,7 +134,7 @@
         
         <!-- Colonne Texte -->
         <div class="lg:col-span-7 space-y-6 reveal">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#BEEFF9] text-[#006B87] hover:bg-[#007796] hover:text-white transition-colors duration-200">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-50  text-brand-700  border border-brand-200/70 ">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             Disponible pour de nouvelles missions & collaborations
           </div>
@@ -145,18 +144,18 @@
           </h1>
 
           <p class="text-lg sm:text-xl text-slate-600  leading-relaxed max-w-2xl">
-            <strong>Baptiste Le Tutour</strong> — UI Designer & Directeur Artistique basé à Nantes. J'accompagne les équipes produit et design de la stratégie visuelle à la conception d'interfaces.
+            <strong>Baptiste Le Tutour</strong> — UI Designer & Directeur Artistique basé à Nantes. J'accompagne les équipes produit sur la conception d'interfaces cohérentes, accessibles et mémorables.
           </p>
 
           <!-- Boutons d'action -->
           <div class="flex flex-wrap items-center gap-4 pt-2">
-            <a href="#projets" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-lg shadow-brand-600/20 transition-all">
+            <a href="#projets" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#BEEFF9] text-[#007796] hover:bg-[#007796] hover:text-white font-semibold transition-colors duration-200">
               Voir mes projets
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
               </svg>
             </a>
-            <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#BEEFF9] text-[#006B87] hover:bg-[#007796] hover:text-white font-semibold transition-colors duration-200">
+            <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl border border-slate-300  bg-white  hover:bg-slate-50  text-slate-800  font-semibold transition-all">
               Me contacter
             </a>
           </div>
@@ -172,7 +171,7 @@
               <!-- Remplacez l'URL de l'image ci-dessous par votre vrai portrait -->
               <div class="aspect-[4/4] rounded-2xl overflow-hidden bg-slate-100  mb-5">
                 <img 
-                  src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" 
+                  src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80"
                   onerror="this.src='https://placehold.co/600x600/007796/ffffff?text=Baptiste+Le+Tutour'"
                   alt="Portrait de Baptiste Le Tutour" 
                   class="w-full h-full object-cover"
@@ -182,11 +181,11 @@
               <!-- Carte synthèse sous la photo -->
               <div class="flex items-center justify-between">
                 <div>
-                  <p class="font-display font-bold text-slate-900 ">Basée à Nantes & Remote</p>
-                  <p class="text-sm text-slate-500 ">7 ans d'expérience produit</p>
+                  <p class="font-display font-bold text-slate-900 ">Basé à Nantes & Remote</p>
+                  <p class="text-sm text-slate-500 ">4 ans d'expérience digitale</p>
                 </div>
                 <span class="px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100  text-slate-700 ">
-                  Design + Code
+                  UI + DA
                 </span>
               </div>
             </div>
@@ -201,7 +200,7 @@
          Les données des projets sont centralisées dans le script JS en bas de page
          pour faciliter l'ajout ou la modification avec GitHub Copilot.
     ====================================================================== -->
-    <section id="projets" class="py-20 px-4 sm:px-6 lg:px-8 border-slate-200/70 ">
+    <section id="projets" class="py-20 px-4 sm:px-6 lg:px-8">
       <div class="max-w-6xl mx-auto">
         
         <div class="mb-12 reveal">
@@ -246,17 +245,17 @@
         </div>
 
         <!-- Encart Témoignage Client + Chiffre Clé -->
-        <div class="rounded-3xl bg-[#BEEFF9] text-[#006B87] p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal">
+        <div class="rounded-3xl bg-slate-900  border border-slate-800 p-8 sm:p-10 text-white grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal">
           <div class="lg:col-span-12 space-y-4">
             <svg class="w-8 h-8 text-brand-400" fill="currentColor" viewBox="0 0 24 24">
               <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
             </svg>
-            <p class="text-lg sm:text-xl leading-relaxed font-medium">
+            <p class="text-lg sm:text-xl text-slate-200 leading-relaxed font-medium">
               « J'ai eu le plaisir de découvrir les talents et la qualité de travail de Baptiste durant sa dernière année d'alternance auprès des équipes studio créa chez Maisons Du Monde. Baptiste est un créatif enthousiaste, appliqué et curieux de tout. Ses connaissances et son aisance technique lui permettent d'être un graphiste à l'avenir prometteur. Je le recommande activement. Sa sympathie et son optimisme à toute épreuve font de lui un collaborateur précieux. »
             </p>
             <div class="pt-1">
-              <p class="font-display font-bold">Christophe Pilate</p>
-              <p class="text-sm opacity-80">Direction de création, stratégie de marque et innovation</p>
+              <p class="font-display font-bold text-white">Christophe Pilate</p>
+              <p class="text-sm text-slate-400">Direction de création, stratégie de marque et innovation</p>
             </div>
           </div>
         </div>
@@ -266,7 +265,7 @@
     <!-- =====================================================================
          5. QUI SUIS-JE ? (Parcours, approche, valeurs et chiffres clés)
     ====================================================================== -->
-    <section id="qui-suis-je" class="py-20 px-4 sm:px-6 lg:px-8 border-slate-200/70 ">
+    <section id="qui-suis-je" class="py-20 px-4 sm:px-6 lg:px-8">
       <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         
         <!-- Colonne gauche : Récit personnel -->
@@ -435,21 +434,21 @@
     <div class="max-w-6xl mx-auto">
       
       <!-- Bloc Appel à l'action final -->
-      <div class="rounded-3xl bg-[#BEEFF9] text-[#006B87] p-8 sm:p-14 text-center reveal">
-        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold bg-[#007796] text-white mb-4">
+      <div class="rounded-3xl bg-white border border-slate-200 p-8 sm:p-14 text-slate-900 text-center reveal">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold bg-[#BEEFF9] text-[#007796] mb-4">
           Un projet en tête ? Discutons-en
         </span>
         <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight max-w-2xl mx-auto">
           Prêt à donner vie à votre prochain produit ou site web ?
         </h2>
-        <p class="text-base sm:text-lg max-w-xl mx-auto mt-4 opacity-90">
+        <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto mt-4">
           Écrivez-moi directement par e-mail ou connectons-nous sur LinkedIn. Réponse garantie sous 48h ouvrées.
         </p>
 
         <!-- Boutons Mail + Copier + LinkedIn -->
         <div class="flex flex-wrap items-center justify-center gap-4 mt-8">
           <!-- Bouton Envoyer un e-mail -->
-          <a href="mailto:bonjour@baptiste-letutour.fr" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#007796] text-white hover:bg-[#006B87] font-bold transition-colors duration-200">
+          <a href="mailto:bonjour@baptiste-letutour.fr" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#BEEFF9] text-[#007796] hover:bg-[#007796] hover:text-white font-bold transition-colors duration-200">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
             </svg>
@@ -457,7 +456,7 @@
           </a>
 
           <!-- Bouton Copier l'adresse e-mail -->
-          <button id="copy-email-btn" data-email="bonjour@baptiste-letutour.fr" type="button" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-[#007796] hover:bg-[#006B87] text-white font-semibold transition-colors duration-200">
+          <button id="copy-email-btn" data-email="bonjour@baptiste-letutour.fr" type="button" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl border border-slate-300 bg-white text-slate-800 font-semibold transition-colors duration-200 hover:bg-slate-100">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
               <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
@@ -466,7 +465,7 @@
           </button>
 
           <!-- Lien LinkedIn -->
-          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#007796] hover:bg-[#006B87] text-white font-semibold transition-colors duration-200">
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl border border-slate-300 bg-white text-slate-800 font-semibold transition-colors duration-200 hover:bg-slate-100">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
               <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
             </svg>
@@ -549,7 +548,7 @@
         category: "Web",
         summary: "Site e-commerce ultra-rapide et éco-conçu avec tunnel d'achat simplifié sur mobile.",
         image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
-        tags: ["Front-End", "Tailwind", "Score 99/100"],
+        tags: ["UI Design", "E-commerce", "Mobile"],
         client: "Maison Verte",
         year: "2025",
         context: "72 % du trafic provenait du mobile mais le site existant était lent et pénalisait le taux de transformation.",
@@ -776,4 +775,4 @@
     renderProjects();
   </script>
 </body>
-</html>
+</html>q
