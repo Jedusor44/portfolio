@@ -28,29 +28,18 @@
     .glass-nav { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
     .bento-grid {
       display: grid;
-      grid-template-columns: 24% 1fr;
+      grid-template-columns: 24% 1fr 24%;
       --bento-gap: 18px;
       gap: var(--bento-gap);
       align-items: stretch;
     }
     .bento-col-left,
+    .bento-col-center,
     .bento-col-right {
       display: flex;
       flex-direction: column;
       gap: var(--bento-gap);
       justify-content: space-between;
-    }
-    .bento-top-pair,
-    .bento-bottom-pair {
-      display: grid;
-      gap: var(--bento-gap);
-      align-items: end;
-    }
-    .bento-top-pair {
-      grid-template-columns: 1fr 33%;
-    }
-    .bento-bottom-pair {
-      grid-template-columns: 44% 1fr;
     }
     .bento-card {
       border-radius: 18px;
@@ -65,9 +54,7 @@
       display: block;
     }
     @media (max-width: 899px) {
-      .bento-grid,
-      .bento-top-pair,
-      .bento-bottom-pair {
+      .bento-grid {
         display: flex;
         flex-direction: column;
         gap: var(--bento-gap);
@@ -300,30 +287,28 @@
           </button>
         </div>
       </div>
-      <div class="bento-col-right">
-        <div class="bento-top-pair">
-          <div data-slot="3" class="bento-card">
-            <button type="button" class="block w-full cursor-pointer" aria-label="Afficher le visuel 3 en grand" onclick="openLightbox(2)">
-              <img src="${project.gallery[2] || ''}" alt="" onerror="this.style.display='none'" />
-            </button>
-          </div>
-          <div data-slot="4" class="bento-card">
-            <button type="button" class="block w-full cursor-pointer" aria-label="Afficher le visuel 4 en grand" onclick="openLightbox(3)">
-              <img src="${project.gallery[3] || ''}" alt="" onerror="this.style.display='none'" />
-            </button>
-          </div>
+      <div class="bento-col-center">
+        <div data-slot="3" class="bento-card">
+          <button type="button" class="block w-full cursor-pointer" aria-label="Afficher le visuel 3 en grand" onclick="openLightbox(2)">
+            <img src="${project.gallery[2] || ''}" alt="" onerror="this.style.display='none'" />
+          </button>
         </div>
-        <div class="bento-bottom-pair">
-          <div data-slot="5" class="bento-card">
-            <button type="button" class="block w-full cursor-pointer" aria-label="Afficher le visuel 5 en grand" onclick="openLightbox(4)">
-              <img src="${project.gallery[4] || ''}" alt="" onerror="this.style.display='none'" />
-            </button>
-          </div>
-          <div data-slot="6" class="bento-card">
-            <button type="button" class="block w-full cursor-pointer" aria-label="Afficher le visuel 6 en grand" onclick="openLightbox(5)">
-              <img src="${project.gallery[5] || ''}" alt="" onerror="this.style.display='none'" />
-            </button>
-          </div>
+        <div data-slot="5" class="bento-card">
+          <button type="button" class="block w-full cursor-pointer" aria-label="Afficher le visuel 5 en grand" onclick="openLightbox(4)">
+            <img src="${project.gallery[4] || ''}" alt="" onerror="this.style.display='none'" />
+          </button>
+        </div>
+      </div>
+      <div class="bento-col-right">
+        <div data-slot="4" class="bento-card">
+          <button type="button" class="block w-full cursor-pointer" aria-label="Afficher le visuel 4 en grand" onclick="openLightbox(3)">
+            <img src="${project.gallery[3] || ''}" alt="" onerror="this.style.display='none'" />
+          </button>
+        </div>
+        <div data-slot="6" class="bento-card">
+          <button type="button" class="block w-full cursor-pointer" aria-label="Afficher le visuel 6 en grand" onclick="openLightbox(5)">
+            <img src="${project.gallery[5] || ''}" alt="" onerror="this.style.display='none'" />
+          </button>
         </div>
       </div>
     `;
