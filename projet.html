@@ -119,7 +119,7 @@
     <section class="py-16 px-4 sm:px-6 lg:px-8">
       <div class="max-w-6xl mx-auto">
         <h2 class="font-editorial italic text-3xl sm:text-4xl font-bold text-slate-900">Galerie de visuels</h2>
-        <div id="project-gallery" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 sm:gap-4 lg:auto-rows-[190px]"></div>
+        <div id="project-gallery" class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start"></div>
       </div>
     </section>
 
@@ -241,19 +241,34 @@
     document.getElementById('project-impact').textContent = project.impact;
     document.getElementById('project-point').textContent = project.point;
     document.getElementById('project-tags').innerHTML = project.tags.map(tag => `<span class="px-3 py-1 rounded-xl text-xs font-medium bg-transparent border border-[#35A8CA] text-[#0C3345]">${tag}</span>`).join('');
-    const galleryLayouts = [
-      'lg:col-span-3 lg:row-span-2',
-      'lg:col-span-6 lg:row-span-2',
-      'lg:col-span-3 lg:row-span-2',
-      'lg:col-span-3',
-      'lg:col-span-4',
-      'lg:col-span-5'
-    ];
-    document.getElementById('project-gallery').innerHTML = galleryLayouts.map((layout, galleryIndex) => `
-      <div data-slot="${galleryIndex + 1}" class="${layout} relative rounded-2xl sm:rounded-3xl overflow-hidden bg-neutral-400 shadow-[0_12px_30px_-12px_rgba(12,51,69,0.16)]">
-        <img src="${project.gallery[galleryIndex] || ''}" alt="" class="w-full h-full object-cover object-top" onerror="this.style.display='none'" />
+    document.getElementById('project-gallery').innerHTML = `
+      <div class="lg:col-span-3 flex flex-col gap-4 sm:gap-5">
+        <div data-slot="1" class="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_8px_24px_rgba(12,51,69,0.08)]">
+          <img src="${project.gallery[0] || ''}" alt="" class="w-full h-auto block" onerror="this.style.display='none'" />
+        </div>
+        <div data-slot="4" class="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_8px_24px_rgba(12,51,69,0.08)]">
+          <img src="${project.gallery[3] || ''}" alt="" class="w-full h-auto block" onerror="this.style.display='none'" />
+        </div>
       </div>
-    `).join('');
+      <div class="lg:col-span-6 flex flex-col gap-4 sm:gap-5">
+        <div data-slot="2" class="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_8px_24px_rgba(12,51,69,0.08)]">
+          <img src="${project.gallery[1] || ''}" alt="" class="w-full h-auto block" onerror="this.style.display='none'" />
+        </div>
+        <div data-slot="5" class="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_8px_24px_rgba(12,51,69,0.08)]">
+          <img src="${project.gallery[4] || ''}" alt="" class="w-full h-auto block" onerror="this.style.display='none'" />
+        </div>
+      </div>
+      <div class="lg:col-span-3 flex flex-col gap-4 sm:gap-5">
+        <div data-slot="3" class="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_8px_24px_rgba(12,51,69,0.08)]">
+          <img src="${project.gallery[2] || ''}" alt="" class="w-full h-auto block" onerror="this.style.display='none'" />
+        </div>
+      </div>
+      <div class="lg:col-span-9 lg:col-start-4">
+        <div data-slot="6" class="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_8px_24px_rgba(12,51,69,0.08)]">
+          <img src="${project.gallery[5] || ''}" alt="" class="w-full h-auto block" onerror="this.style.display='none'" />
+        </div>
+      </div>
+    `;
     document.getElementById('project-prev').href = `projet.html?slug=${previous.slug}`;
     document.getElementById('project-prev-title').textContent = `${previous.titlePrefix} ${previous.titleAccent}`;
     document.getElementById('project-next').href = `projet.html?slug=${next.slug}`;
