@@ -26,6 +26,46 @@
     :root { --bg-primary: #f8fafc; }
     body { background: var(--bg-primary); color: #0f172a; }
     .glass-nav { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 24% 1fr 24%;
+      gap: 18px;
+      align-items: start;
+    }
+    .bento-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .bento-bottom-pair {
+      display: grid;
+      grid-template-columns: 42% 1fr;
+      gap: 18px;
+      margin-top: 18px;
+      grid-column: 2 / -1;
+    }
+    .bento-card {
+      border-radius: 18px;
+      overflow: hidden;
+      background: transparent;
+      border: none;
+      box-shadow: 0 8px 24px rgba(12, 51, 69, 0.08);
+    }
+    .bento-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    @media (max-width: 899px) {
+      .bento-grid,
+      .bento-bottom-pair {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        grid-column: auto;
+        margin-top: 0;
+      }
+    }
   </style>
 </head>
 <body class="antialiased">
@@ -119,7 +159,7 @@
     <section class="py-16 px-4 sm:px-6 lg:px-8">
       <div class="max-w-6xl mx-auto">
         <h2 class="font-editorial italic text-3xl sm:text-4xl font-bold text-slate-900">Galerie de visuels</h2>
-        <div id="project-gallery" class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start"></div>
+        <div id="project-gallery" class="bento-grid mt-8"></div>
       </div>
     </section>
 
@@ -242,30 +282,30 @@
     document.getElementById('project-point').textContent = project.point;
     document.getElementById('project-tags').innerHTML = project.tags.map(tag => `<span class="px-3 py-1 rounded-xl text-xs font-medium bg-transparent border border-[#35A8CA] text-[#0C3345]">${tag}</span>`).join('');
     document.getElementById('project-gallery').innerHTML = `
-      <div class="lg:col-span-3 flex flex-col gap-4 sm:gap-5">
-        <div data-slot="1" class="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_8px_24px_rgba(12,51,69,0.08)]">
-          <img src="${project.gallery[0] || ''}" alt="" class="w-full h-auto block" onerror="this.style.display='none'" />
+      <div class="bento-col">
+        <div data-slot="1" class="bento-card">
+          <img src="${project.gallery[0] || ''}" alt="" onerror="this.style.display='none'" />
         </div>
-        <div data-slot="4" class="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_8px_24px_rgba(12,51,69,0.08)]">
-          <img src="${project.gallery[3] || ''}" alt="" class="w-full h-auto block" onerror="this.style.display='none'" />
-        </div>
-      </div>
-      <div class="lg:col-span-6 flex flex-col gap-4 sm:gap-5">
-        <div data-slot="2" class="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_8px_24px_rgba(12,51,69,0.08)]">
-          <img src="${project.gallery[1] || ''}" alt="" class="w-full h-auto block" onerror="this.style.display='none'" />
-        </div>
-        <div data-slot="5" class="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_8px_24px_rgba(12,51,69,0.08)]">
-          <img src="${project.gallery[4] || ''}" alt="" class="w-full h-auto block" onerror="this.style.display='none'" />
+        <div data-slot="2" class="bento-card">
+          <img src="${project.gallery[1] || ''}" alt="" onerror="this.style.display='none'" />
         </div>
       </div>
-      <div class="lg:col-span-3 flex flex-col gap-4 sm:gap-5">
-        <div data-slot="3" class="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_8px_24px_rgba(12,51,69,0.08)]">
-          <img src="${project.gallery[2] || ''}" alt="" class="w-full h-auto block" onerror="this.style.display='none'" />
+      <div class="bento-col">
+        <div data-slot="3" class="bento-card">
+          <img src="${project.gallery[2] || ''}" alt="" onerror="this.style.display='none'" />
         </div>
       </div>
-      <div class="lg:col-span-9 lg:col-start-4">
-        <div data-slot="6" class="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_8px_24px_rgba(12,51,69,0.08)]">
-          <img src="${project.gallery[5] || ''}" alt="" class="w-full h-auto block" onerror="this.style.display='none'" />
+      <div class="bento-col">
+        <div data-slot="4" class="bento-card">
+          <img src="${project.gallery[3] || ''}" alt="" onerror="this.style.display='none'" />
+        </div>
+      </div>
+      <div class="bento-bottom-pair">
+        <div data-slot="5" class="bento-card">
+          <img src="${project.gallery[4] || ''}" alt="" onerror="this.style.display='none'" />
+        </div>
+        <div data-slot="6" class="bento-card">
+          <img src="${project.gallery[5] || ''}" alt="" onerror="this.style.display='none'" />
         </div>
       </div>
     `;
