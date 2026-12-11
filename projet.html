@@ -29,20 +29,21 @@
     .bento-grid {
       display: grid;
       grid-template-columns: 24% 1fr;
-      gap: 18px;
+      --bento-gap: 18px;
+      gap: var(--bento-gap);
       align-items: stretch;
     }
     .bento-col-left,
     .bento-col-right {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: var(--bento-gap);
       justify-content: space-between;
     }
     .bento-top-pair,
     .bento-bottom-pair {
       display: grid;
-      gap: 18px;
+      gap: var(--bento-gap);
       align-items: end;
     }
     .bento-top-pair {
@@ -69,7 +70,7 @@
       .bento-bottom-pair {
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: var(--bento-gap);
       }
     }
   </style>
@@ -92,7 +93,7 @@
   </header>
 
   <main>
-    <section class="pt-28 sm:pt-36 pb-16 px-4 sm:px-6 lg:px-8">
+    <section class="pt-28 sm:pt-36 pb-8 sm:pb-10 px-4 sm:px-6 lg:px-8">
       <div class="max-w-6xl mx-auto">
         <a href="index.html#projets" class="inline-flex items-center gap-2 text-sm font-semibold text-[#0C3345] hover:text-[#007796] transition-colors">
           <span aria-hidden="true">←</span> Retour aux projets
@@ -112,7 +113,7 @@
       </div>
     </section>
 
-    <section class="mt-4 sm:mt-6 py-10 px-4 sm:px-6 lg:px-8">
+    <section class="mt-4 sm:mt-5 pb-10 px-4 sm:px-6 lg:px-8">
       <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="p-5 rounded-2xl bg-white border border-slate-200">
           <p class="text-xs uppercase tracking-wider font-bold text-slate-500">Rôle</p>
@@ -200,6 +201,11 @@
     </div>
   </footer>
 
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-neutral-900/70 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-label="Observation du visuel">
+    <button id="lightbox-close" type="button" aria-label="Fermer" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white text-[#0C3345] flex items-center justify-center text-2xl font-light shadow-lg">×</button>
+    <img id="lightbox-image" src="" alt="" class="max-h-[90vh] max-w-[92vw] object-contain rounded-2xl shadow-2xl" />
+  </div>
+
   <script>
     const projects = [
       {
@@ -284,27 +290,39 @@
     document.getElementById('project-gallery').innerHTML = `
       <div class="bento-col-left">
         <div data-slot="1" class="bento-card">
-          <img src="${project.gallery[0] || ''}" alt="" onerror="this.style.display='none'" />
+          <button type="button" class="block w-full cursor-pointer" aria-label="Afficher le visuel 1 en grand" onclick="openLightbox(0)">
+            <img src="${project.gallery[0] || ''}" alt="" onerror="this.style.display='none'" />
+          </button>
         </div>
         <div data-slot="2" class="bento-card">
-          <img src="${project.gallery[1] || ''}" alt="" onerror="this.style.display='none'" />
+          <button type="button" class="block w-full cursor-pointer" aria-label="Afficher le visuel 2 en grand" onclick="openLightbox(1)">
+            <img src="${project.gallery[1] || ''}" alt="" onerror="this.style.display='none'" />
+          </button>
         </div>
       </div>
       <div class="bento-col-right">
         <div class="bento-top-pair">
           <div data-slot="3" class="bento-card">
-            <img src="${project.gallery[2] || ''}" alt="" onerror="this.style.display='none'" />
+            <button type="button" class="block w-full cursor-pointer" aria-label="Afficher le visuel 3 en grand" onclick="openLightbox(2)">
+              <img src="${project.gallery[2] || ''}" alt="" onerror="this.style.display='none'" />
+            </button>
           </div>
           <div data-slot="4" class="bento-card">
-            <img src="${project.gallery[3] || ''}" alt="" onerror="this.style.display='none'" />
+            <button type="button" class="block w-full cursor-pointer" aria-label="Afficher le visuel 4 en grand" onclick="openLightbox(3)">
+              <img src="${project.gallery[3] || ''}" alt="" onerror="this.style.display='none'" />
+            </button>
           </div>
         </div>
         <div class="bento-bottom-pair">
           <div data-slot="5" class="bento-card">
-            <img src="${project.gallery[4] || ''}" alt="" onerror="this.style.display='none'" />
+            <button type="button" class="block w-full cursor-pointer" aria-label="Afficher le visuel 5 en grand" onclick="openLightbox(4)">
+              <img src="${project.gallery[4] || ''}" alt="" onerror="this.style.display='none'" />
+            </button>
           </div>
           <div data-slot="6" class="bento-card">
-            <img src="${project.gallery[5] || ''}" alt="" onerror="this.style.display='none'" />
+            <button type="button" class="block w-full cursor-pointer" aria-label="Afficher le visuel 6 en grand" onclick="openLightbox(5)">
+              <img src="${project.gallery[5] || ''}" alt="" onerror="this.style.display='none'" />
+            </button>
           </div>
         </div>
       </div>
@@ -313,6 +331,32 @@
     document.getElementById('project-prev-title').textContent = `${previous.titlePrefix} ${previous.titleAccent}`;
     document.getElementById('project-next').href = `projet.html?slug=${next.slug}`;
     document.getElementById('project-next-title').textContent = `${next.titlePrefix} ${next.titleAccent}`;
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightbox-image');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    function openLightbox(index) {
+      lightboxImage.src = project.gallery[index];
+      lightboxImage.alt = `Visuel ${index + 1} du projet ${project.titlePrefix} ${project.titleAccent}`;
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox();
+    });
   </script>
 </body>
 </html>
