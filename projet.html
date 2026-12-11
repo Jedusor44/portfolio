@@ -176,7 +176,7 @@
         approach: 'Traduire les enjeux marketing en concepts visuels percutants, puis concevoir et décliner l’identité visuelle sur l’ensemble de l’écosystème digital. La démarche privilégie la lisibilité, la cohérence de marque et des systèmes de templates réutilisables.',
         impact: 'Organisation et optimisation d’un périmètre grandissant, avec une meilleure cohérence entre les interfaces vitrines, les contenus éditoriaux et les parcours e-commerce.',
         point: 'Une interface fiable se construit dans le détail : hiérarchie, accessibilité, rythme visuel et capacité de déclinaison.',
-        gallery: ['./azert.png', './azert.png', './azerd.png', './azera.png', './visuel-carre-hero.png', './azert.png']
+        gallery: ['./1.png', './2.png', './3.png', './4.png', './5.png', './6.png']
       },
       {
         slug: 'maisons-du-monde',
@@ -194,7 +194,7 @@
         approach: 'Créer des contenus visuels capables d’événementialiser les animations commerciales tout en respectant la charte graphique. La conception articule identité de marque, storytelling produit et contraintes de déploiement.',
         impact: 'Des supports cohérents et adaptés aux différents points de contact, avec une meilleure rapidité de production et une qualité constante en magasin comme sur les supports digitaux.',
         point: 'Le retail demande une direction artistique capable de rester reconnaissable, tout en s’adaptant au rythme des collections.',
-        gallery: ['./azerd.png', './azerd.png', './azert.png', './azera.png', './logo mdm.png', './azerd.png']
+        gallery: ['./1.png', './2.png', './3.png', './4.png', './5.png', './6.png']
       },
       {
         slug: 'projets-fictifs',
@@ -212,7 +212,7 @@
         approach: 'Analyser les codes existants, proposer une nouvelle signature visuelle, puis décliner les principes sur une homepage structurée, lisible et adaptée aux usages numériques.',
         impact: 'Deux pistes créatives permettant de tester des territoires graphiques distincts tout en conservant une exigence d’interface, d’accèsibilité et de cohérence.',
         point: 'Le rebranding doit créer une différence nette sans perdre la lisibilité ni la force du territoire de marque.',
-        gallery: ['./azera.png', './azera.png', './azert.png', './azerd.png', './visuel-carre-hero.png', './azera.png']
+        gallery: ['./1.png', './2.png', './3.png', './4.png', './5.png', './6.png']
       }
     ];
 
@@ -243,17 +243,15 @@
     document.getElementById('project-tags').innerHTML = project.tags.map(tag => `<span class="px-3 py-1 rounded-xl text-xs font-medium bg-transparent border border-[#35A8CA] text-[#0C3345]">${tag}</span>`).join('');
     const galleryLayouts = [
       'lg:col-span-3 lg:row-span-2',
+      'lg:col-span-6 lg:row-span-2',
       'lg:col-span-3 lg:row-span-2',
-      'lg:col-span-2 lg:row-span-1',
-      'lg:col-span-2 lg:row-span-1',
-      'lg:col-span-4 lg:row-span-1',
-      'lg:col-span-2 lg:row-span-1',
-      'lg:col-span-3 lg:row-span-2',
-      'lg:col-span-3 lg:row-span-2'
+      'lg:col-span-3',
+      'lg:col-span-4',
+      'lg:col-span-5'
     ];
     document.getElementById('project-gallery').innerHTML = galleryLayouts.map((layout, galleryIndex) => `
-      <div data-slot="${galleryIndex + 1}" class="${layout} relative rounded-2xl sm:rounded-3xl overflow-hidden bg-[#A3A3A3]">
-        <img src="${project.gallery[galleryIndex] || ''}" alt="" class="w-full h-full object-cover ${galleryIndex === 4 ? 'object-top' : ''}" onerror="this.style.display='none'" />
+      <div data-slot="${galleryIndex + 1}" class="${layout} relative rounded-2xl sm:rounded-3xl overflow-hidden bg-neutral-400 shadow-[0_12px_30px_-12px_rgba(12,51,69,0.16)]">
+        <img src="${project.gallery[galleryIndex] || ''}" alt="" class="w-full h-full object-cover object-top" onerror="this.style.display='none'" />
       </div>
     `).join('');
     document.getElementById('project-prev').href = `projet.html?slug=${previous.slug}`;
