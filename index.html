@@ -173,13 +173,13 @@
         </div>
 
         <!-- Colonne Visuel encadré -->
-        <div class="lg:col-span-1 reveal lg:self-end justify-self-end w-full lg:h-[calc(100%_-_52px)]">
-          <div class="relative w-full h-full aspect-square lg:aspect-auto rounded-3xl overflow-hidden">
+        <div class="lg:col-span-1 reveal justify-self-end w-full">
+          <div class="relative w-full aspect-square rounded-3xl overflow-hidden">
             <img
               src="./visuel-carre-hero.png"
               onerror="this.onerror=null;this.src='https://placehold.co/900x900/0C3345/ffffff?text=Visuel+Hero'"
               alt="Visuel de présentation de Baptiste Le Tutour"
-              class="w-full h-full object-cover object-top"
+              class="w-full h-full object-cover object-[50%_20%]"
             />
           </div>
         </div>
@@ -520,7 +520,7 @@
     <div class="max-w-6xl mx-auto">
       
       <!-- Bloc Appel à l'action final -->
-      <div class="rounded-3xl bg-[#0C3345] border border-[#0C3345] py-10 sm:py-12 lg:py-14 px-6 sm:px-10 lg:px-14 text-white reveal">
+      <div class="rounded-3xl bg-[#0C3345] border border-[#0C3345] py-14 sm:py-20 lg:py-24 px-6 sm:px-10 lg:px-14 text-white reveal">
         <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold bg-[#BEEFF9] text-[#007796]">
           Un projet en tête ? Discutons-en
         </span>
@@ -617,6 +617,7 @@
     const projectsData = [
       {
         id: 1,
+        slug: "bouygues-telecom",
         title: "Bouygues Telecom",
         category: "UI & Contenu",
         summary: "Déclinaison d'interfaces digitales, landing pages et contenus pour l'écosystème web et e-commerce de Bouygues Telecom, avec exigence d'accessibilité.",
@@ -629,6 +630,7 @@
       },
       {
         id: 2,
+        slug: "maisons-du-monde",
         title: "Maisons Du Monde",
         category: "DA & Retail",
         summary: "Création et déclinaison de visuels print et digitaux pour événementialiser les collections et temps forts commerciaux selon la charte.",
@@ -641,6 +643,7 @@
       },
       {
         id: 3,
+        slug: "projets-fictifs",
         title: "Projets fictifs",
         category: "Rebranding",
         summary: "Rebranding et exploration d'une nouvelle direction artistique pour la homepage de « Plantes pour tous » et « FC Nantes ».",
@@ -663,8 +666,19 @@
      * 2. AFFICHAGE DYNAMIQUE DES CARTES PROJETS
      */
     function renderProjects() {
-      projectsGrid.innerHTML = projectsData.map(project => `
+      projectsGrid.innerHTML = projectsData.map(project => {
+        const featuredTagCount = project.slug === 'bouygues-telecom'
+          ? 2
+          : project.slug === 'projets-fictifs'
+            ? 3
+            : 0;
+        const compactTags = project.slug === 'projets-fictifs';
+        const featuredTags = project.tags.slice(0, featuredTagCount);
+        const remainingTags = project.tags.slice(featureedTagCount);
+
+        return `
         <article class="group h-full rounded-3xl bg-white  border border-slate-200  overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+          <a href="projet.html?slug=${project.slug}" class="h-full flex flex-col" aria-label="Découvrir ${project.title}">
           <!-- Visuel du projet -->
           <div class="relative aspect-[16/10] overflow-hidden bg-slate-100 ">
             <img 
@@ -690,28 +704,40 @@
             </div>
 
             <!-- Tags & Bouton détails -->
-            <div class="mt-6 pt-4 border-slate-100  flex items-center justify-between gap-2">
-              <div class="flex flex-wrap gap-1.5">
-                ${project.tags.map(tag => `
-                  <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#BEEFF9] text-[#007796] hover:bg-[#007796] hover:text-white transition-colors duration-200">
-                    ${tag}
-                  </span>
-                `).join('')}
+            <div class="mt-6 pt-4 border-slate-100  flex items-end justify-between gap-2">
+              <div class="flex-1 min-w-0">
+                ${featuredTagCount > 0 ? `
+                  <div class="flex flex-nowrap gap-1.5 min-w-0">
+                    ${featuredTags.map(tag => `
+                      <span class="${compactTags ? 'px-1.5 py-1 text-[11px] sm:text-xs' : 'px-2.5 py-1 text-xs'} rounded-lg font-medium whitespace-nowrap bg-transparent border border-[#35A8CA] text-[#0C3345] hover:bg-[#DDF4FA] hover:text-[#0C3345] transition-colors duration-200">
+                        ${tag}
+                      </span>
+                    `).join('')}
+                  </div>
+                ` : ''}
+                ${remainingTags.length > 0 ? `
+                  <div class="flex flex-wrap gap-1.5 ${featuredTagCount > 0 ? 'mt-1.5' : ''}">
+                    ${remainingTags.map(tag => `
+                      <span class="px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap bg-transparent border border-[#35A8CA] text-[#0C3345] hover:bg-[#DDF4FA] hover:text-[#0C3345] transition-colors duration-200">
+                        ${tag}
+                      </span>
+                    `).join('')}
+                  </div>
+                ` : ''}
               </div>
 
-              <button
-                type="button"
-                onclick="openProjectModal(${project.id})"
-                class="shrink-0 inline-flex items-center gap-1 text-sm font-semibold text-brand-600  hover:underline">
-                Détails
+              <span class="shrink-0 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 group-hover:underline mt-auto self-end">
+                Découvrir
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
                 </svg>
-              </button>
+              </span>
             </div>
           </div>
+          </a>
         </article>
-      `).join('');
+      `;
+      }).join('');
     }
 
     /**
