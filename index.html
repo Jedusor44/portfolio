@@ -72,6 +72,10 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
+
+    #presentation h1 {
+      font-size: clamp(2rem, 3.2vw, 37px) !important;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-brand-600 selection:text-white">
@@ -140,7 +144,7 @@
             Disponible
           </div>
 
-          <h1 class="flex flex-wrap lg:flex-nowrap items-baseline gap-x-3 text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight leading-tight">
+          <h1 class="flex flex-wrap lg:flex-nowrap items-baseline gap-x-3 text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
             <span class="font-display whitespace-nowrap text-[#0F172A]">UI Designer</span>
             <span class="font-editorial italic whitespace-nowrap text-[#35A8CA] drop-shadow-sm">&amp; Directeur Artistique</span>
           </h1>
@@ -151,26 +155,23 @@
 
           <!-- Boutons d'action -->
           <div class="flex flex-wrap items-center gap-6 sm:gap-8 pt-2">
-            <a href="#projets" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#0C3345] text-white hover:bg-[#092735] hover:text-white font-semibold transition-colors duration-200">
+            <a href="#projets" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#0C3345] text-white hover:bg-[#092735] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35A8CA] font-semibold transition-colors duration-200">
               Voir mes projets
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-              </svg>
             </a>
-            <a href="#contact" class="inline-flex items-center gap-2 text-[#0C3345] font-semibold underline decoration-[#35A8CA] decoration-2 underline-offset-4 hover:text-[#007796] transition-colors duration-200">
+            <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#0C3345] text-white hover:bg-[#092735] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35A8CA] font-semibold transition-colors duration-200">
               Me contacter
             </a>
           </div>
         </div>
 
         <!-- Colonne Visuel encadré -->
-        <div class="lg:col-span-1 reveal self-center justify-self-end w-full">
-          <div class="relative w-full aspect-square rounded-3xl overflow-hidden">
+        <div class="lg:col-span-1 reveal lg:self-end justify-self-end w-full lg:h-[calc(100%_-_52px)]">
+          <div class="relative w-full h-full aspect-square lg:aspect-auto rounded-3xl overflow-hidden">
             <img
               src="./visuel-carre-hero.png"
               onerror="this.onerror=null;this.src='https://placehold.co/900x900/0C3345/ffffff?text=Visuel+Hero'"
               alt="Visuel de présentation de Baptiste Le Tutour"
-              class="w-full h-full object-cover object-[50%_20%]"
+              class="w-full h-full object-cover object-top"
             />
           </div>
         </div>
@@ -210,7 +211,7 @@
         <!-- Grille de logos stylisés / organisations accompagnées -->
         <div class="flex flex-wrap justify-center gap-4 sm:gap-6 mb-12 reveal">
           <!-- Client 1 -->
-          <div class="w-full sm:w-[calc(50%_-_12px)] lg:w-[calc(25%_-_18px)] p-5 rounded-2xl bg-white border border-slate-200 flex items-start gap-4 hover:border-brand-500/50 transition-colors">
+          <div class="w-full sm:w-[calc(50%_-_12px)] lg:w-[calc(25%_-_18px)] p-5 rounded-2xl bg-white border border-slate-200 flex items-start gap-4 hover:bg-slate-50 transition-colors">
             <div class="w-11 h-11 rounded-xl bg-[#3C3D3B] flex items-center justify-center shrink-0 overflow-hidden">
               <img src="./logo%20mdm.png" alt="Logo Maisons du Monde" class="w-full h-full object-contain p-1" />
             </div>
@@ -221,7 +222,7 @@
           </div>
 
           <!-- Client 2 -->
-          <div class="w-full sm:w-[calc(50%_-_12px)] lg:w-[calc(25%_-_18px)] p-5 rounded-2xl bg-white border border-slate-200 flex items-start gap-4 hover:border-brand-500/50 transition-colors">
+          <div class="w-full sm:w-[calc(50%_-_12px)] lg:w-[calc(25%_-_18px)] p-5 rounded-2xl bg-white border border-slate-200 flex items-start gap-4 hover:bg-slate-50 transition-colors">
             <div class="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center shrink-0 overflow-hidden">
               <img src="./Bouygues%20Telecom.svg" alt="Logo Bouygues Telecom" class="w-full h-full object-contain p-1" />
             </div>
@@ -379,7 +380,7 @@
                 <path d="M12 3a9 9 0 0 1 0 18M12 3a9 9 0 0 0 0 18M3 12h18"></path>
               </svg>
             </div>
-            <h3 class="font-display text-xl font-bold text-slate-900 mb-3">Direction artistique & identité visuelle</h3>
+            <h3 class="font-display text-xl font-bold text-slate-900 mb-3">Direction artistique<br />& identité visuelle</h3>
             <p class="text-sm text-slate-600 mb-5 leading-relaxed">Définir une direction visuelle claire et durable pour chaque projet.</p>
             <ul class="space-y-2.5 text-sm text-slate-700">
               <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Pilotage visuel & concepts</li>
@@ -425,7 +426,7 @@
                 <polygon points="5 3 19 12 5 21 5 3"></polygon>
               </svg>
             </div>
-            <h3 class="font-display text-xl font-bold text-slate-900 mb-3">Motion design & micro-interactions</h3>
+            <h3 class="font-display text-xl font-bold text-slate-900 mb-3">Motion design<br />& micro-interactions</h3>
             <p class="text-sm text-slate-600 mb-5 leading-relaxed">Animer les interfaces et les contenus avec rythme et précision.</p>
             <ul class="space-y-2.5 text-sm text-slate-700">
               <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>Animations d'interface</li>
@@ -657,7 +658,17 @@
      * 2. AFFICHAGE DYNAMIQUE DES CARTES PROJETS
      */
     function renderProjects() {
-      projectsGrid.innerHTML = projectsData.map(project => `
+      projectsGrid.innerHTML = projectsData.map(project => {
+        const featuredTagCount = project.slug === 'bouygues-telecom'
+          ? 2
+          : project.slug === 'projets-fictifs'
+            ? 3
+            : 0;
+        const compactTags = project.slug === 'projets-fictifs';
+        const featuredTags = project.tags.slice(0, featuredTagCount);
+        const remainingTags = project.tags.slice(featureedTagCount);
+
+        return `
         <article class="group h-full rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
           <a href="projet.html?slug=${project.slug}" class="h-full flex flex-col" aria-label="Découvrir ${project.title}">
           <!-- Visuel du projet -->
@@ -683,12 +694,25 @@
 
             <!-- Tags & Bouton détails -->
             <div class="mt-6 pt-4 border-slate-100  flex items-end justify-between gap-2">
-              <div class="flex flex-wrap gap-1.5">
-                ${project.tags.map(tag => `
-                  <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-transparent border border-[#35A8CA] text-[#0C3345] hover:bg-[#DDF4FA] hover:text-[#0C3345] transition-colors duration-200">
-                    ${tag}
-                  </span>
-                `).join('')}
+              <div class="min-w-0">
+                ${featuredTagCount > 0 ? `
+                  <div class="flex flex-nowrap gap-1.5 min-w-0">
+                    ${featuredTags.map(tag => `
+                      <span class="${compactTags ? 'px-1.5 py-1 text-[11px] sm:text-xs' : 'px-2.5 py-1 text-xs'} rounded-lg font-medium whitespace-nowrap bg-transparent border border-[#35A8CA] text-[#0C3345] hover:bg-[#DDF4FA] hover:text-[#0C3345] transition-colors duration-200">
+                        ${tag}
+                      </span>
+                    `).join('')}
+                  </div>
+                ` : ''}
+                ${remainingTags.length > 0 ? `
+                  <div class="flex flex-wrap gap-1.5 ${featuredTagCount > 0 ? 'mt-1.5' : ''}">
+                    ${remainingTags.map(tag => `
+                      <span class="px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap bg-transparent border border-[#35A8CA] text-[#0C3345] hover:bg-[#DDF4FA] hover:text-[#0C3345] transition-colors duration-200">
+                        ${tag}
+                      </span>
+                    `).join('')}
+                  </div>
+                ` : ''}
               </div>
 
               <span class="shrink-0 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 group-hover:underline mt-auto self-end">
@@ -701,7 +725,8 @@
           </div>
           </a>
         </article>
-      `).join('');
+      `;
+      }).join('');
     }
 
     /**
