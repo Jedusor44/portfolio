@@ -70,7 +70,7 @@
         </div>
 
         <div class="mt-12 rounded-3xl overflow-hidden bg-slate-100 border border-slate-200">
-          <img id="project-image" src="" alt="" class="w-full h-[260px] sm:h-[360px] lg:h-[440px] object-cover object-[50%_20%]" />
+          <img id="project-image" src="" alt="" class="w-full h-[260px] sm:h-[360px] lg:h-[440px] object-cover object-[50%_20%]" onerror="this.onerror=null;this.src='https://placehold.co/1200x700/DDF4FA/0C3345?text=Visuel+du+projet'" />
         </div>
       </div>
     </section>
@@ -100,15 +100,19 @@
       <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
         <article class="lg:col-span-7 space-y-10">
           <div>
-            <h2 class="font-editorial italic text-3xl sm:text-4xl font-bold text-slate-900">Contexte & enjeu</h2>
+            <h2 class="font-editorial italic text-3xl sm:text-4xl font-bold text-slate-900">Contexte & enjeux</h2>
             <p id="project-context" class="text-slate-600 leading-relaxed mt-4"></p>
           </div>
           <div>
-            <h2 class="font-editorial italic text-3xl sm:text-4xl font-bold text-slate-900">Démarche / Direction artistique & UX</h2>
-            <p id="project-approach" class="text-slate-600 leading-relaxed mt-4"></p>
+            <h2 class="font-editorial italic text-3xl sm:text-4xl font-bold text-slate-900">Direction artistique & parti pris</h2>
+            <p id="project-art-direction" class="text-slate-600 leading-relaxed mt-4"></p>
           </div>
           <div>
-            <h2 class="font-editorial italic text-3xl sm:text-4xl font-bold text-slate-900">Livrables & impact</h2>
+            <h2 class="font-editorial italic text-3xl sm:text-4xl font-bold text-slate-900">UX & architecture des écrans</h2>
+            <p id="project-ux" class="text-slate-600 leading-relaxed mt-4"></p>
+          </div>
+          <div>
+            <h2 class="font-editorial italic text-3xl sm:text-4xl font-bold text-slate-900">Livrables & impact / apprentissages</h2>
             <p id="project-impact" class="text-slate-600 leading-relaxed mt-4"></p>
           </div>
         </article>
@@ -171,10 +175,11 @@
         year: '2025 — mission en cours',
         deliverables: 'Landing pages, templates, contenus UI',
         context: 'Acteur majeur des télécommunications en France, Bouygues Telecom accompagne plus de 28 millions de clients à travers ses services mobiles, fixe et fibre. Le périmètre digital exige une qualité visuelle constante, une accessibilité élevée et une déclinaison rapide des contenus.',
-        approach: 'Traduire les enjeux marketing en concepts visuels percutants, puis concevoir et décliner l’identité visuelle sur l’ensemble de l’écosystème digital. La démarche privilégie la lisibilité, la cohérence de marque et des systèmes de templates réutilisables.',
+        artDirection: 'Palette bleu profond et bleu clair, typographie géométrique associée à une serif éditoriale, rythme visuel compact et hiérarchie très lisible. Les principes graphiques sont pensés pour rester cohérents dans les contenus, les landing pages et les parcours e-commerce.',
+        ux: 'Architecture centrée sur la lecture rapide, des CTA visibles, des blocs modulaires réutilisables et une logique de templates qui sécurise les déclinaisons tout en préservant l’accès aux informations clés.',
         impact: 'Organisation et optimisation d’un périmètre grandissant, avec une meilleure cohérence entre les interfaces vitrines, les contenus éditoriaux et les parcours e-commerce.',
         point: 'Une interface fiable se construit dans le détail : hiérarchie, accessibilité, rythme visuel et capacité de déclinaison.',
-        gallery: ['./1.png', './2.png', './3.png', './4.png', './5.png', './6.png']
+        gallery: ['./azert.png', './1.png', './2.png', './3.png', './4.png', './5.png']
       },
       {
         slug: 'maisons-du-monde',
@@ -189,10 +194,11 @@
         year: '2025 — mission ponctuelle',
         deliverables: 'Vitrophanies, moodboards, communiqués, supports retail',
         context: 'Maisons du Monde propose de nombreuses collections en magasin et sur son site, organisées autour de périodes commerciales attractives tout au long de l’année.',
-        approach: 'Créer des contenus visuels capables d’événementialiser les animations commerciales tout en respectant la charte graphique. La conception articule identité de marque, storytelling produit et contraintes de déploiement.',
+        artDirection: 'Une direction graphique chaleureuse, éditoriale et immédiatement reconnaissable, construite autour de compositions généreuses, d’une grille claire et d’une hiérarchie adaptée aux supports retail.',
+        ux: 'Organiser les informations selon le rythme des collections : repères visuels forts, lecture rapide des offres, cohérence entre vitrophanies, supports print et contenus digitaux.',
         impact: 'Des supports cohérents et adaptés aux différents points de contact, avec une meilleure rapidité de production et une qualité constante en magasin comme sur les supports digitaux.',
         point: 'Le retail demande une direction artistique capable de rester reconnaissable, tout en s’adaptant au rythme des collections.',
-        gallery: ['./1.png', './2.png', './3.png', './4.png', './5.png', './6.png']
+        gallery: ['./azerd.png', './1.png', './2.png', './3.png', './4.png', './5.png']
       },
       {
         slug: 'projets-fictifs',
@@ -207,10 +213,11 @@
         year: '2025 — exercice créatif',
         deliverables: 'Concepts de rebranding, homepages, planches',
         context: 'Une exploration de rebranding destinée à imaginer une nouvelle direction artistique pour les homepages de « Plantes pour tous » et « FC Nantes ».',
-        approach: 'Analyser les codes existants, proposer une nouvelle signature visuelle, puis décliner les principes sur une homepage structurée, lisible et adaptée aux usages numériques.',
+        artDirection: 'Explorer des territoires graphiques contrastés, avec une palette expressive, une typographie forte et une composition éditoriale capable de créer une identité nette sans sacrifier la lisibilité.',
+        ux: 'Partir des usages de chaque homepage, simplifier la hiérarchie, rendre les parcours plus évidents et tester des écrans structurés autour de contenus, appels à l’action et preuves visuelles.',
         impact: 'Deux pistes créatives permettant de tester des territoires graphiques distincts tout en conservant une exigence d’interface, d’accèsibilité et de cohérence.',
         point: 'Le rebranding doit créer une différence nette sans perdre la lisibilité ni la force du territoire de marque.',
-        gallery: ['./1.png', './2.png', './3.png', './4.png', './5.png', './6.png']
+        gallery: ['./azera.png', './1.png', './2.png', './3.png', './4.png', './5.png']
       }
     ];
 
@@ -234,7 +241,8 @@
     document.getElementById('meta-year').textContent = project.year;
     document.getElementById('meta-deliverables').textContent = project.deliverables;
     document.getElementById('project-context').textContent = project.context;
-    document.getElementById('project-approach').textContent = project.approach;
+    document.getElementById('project-art-direction').textContent = project.artDirection;
+    document.getElementById('project-ux').textContent = project.ux;
     document.getElementById('project-impact').textContent = project.impact;
     document.getElementById('project-point').textContent = project.point;
     document.getElementById('project-tags').innerHTML = project.tags.map(tag => `
