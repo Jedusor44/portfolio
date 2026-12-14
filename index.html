@@ -72,6 +72,10 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
+
+    #presentation h1 {
+      font-size: clamp(2rem, 3.6vw, 46px) !important;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-brand-600 selection:text-white">
@@ -140,7 +144,7 @@
             Disponible
           </div>
 
-          <h1 class="flex flex-wrap lg:flex-nowrap items-baseline gap-x-3 text-4xl sm:text-5xl lg:text-[52px] font-bold tracking-tight leading-tight">
+          <h1 class="flex flex-wrap lg:flex-nowrap items-baseline gap-x-3 text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
             <span class="font-display whitespace-nowrap text-[#0F172A]">UI Designer</span>
             <span class="font-editorial italic whitespace-nowrap text-[#35A8CA] drop-shadow-sm">&amp; Directeur Artistique</span>
           </h1>
@@ -153,9 +157,6 @@
           <div class="flex flex-wrap items-center gap-6 sm:gap-8 pt-2">
             <a href="#projets" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#0C3345] text-white hover:bg-[#092735] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35A8CA] font-semibold transition-colors duration-200">
               Voir mes projets
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-              </svg>
             </a>
             <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#0C3345] text-white hover:bg-[#092735] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35A8CA] font-semibold transition-colors duration-200">
               Me contacter
@@ -164,7 +165,7 @@
         </div>
 
         <!-- Colonne Visuel encadré -->
-        <div class="lg:col-span-1 reveal self-center justify-self-end w-full">
+        <div class="lg:col-span-1 reveal lg:self-end justify-self-end w-full">
           <div class="relative w-full aspect-[4/3] rounded-3xl overflow-hidden">
             <img
               src="./visuel-carre-hero.png"
@@ -653,6 +654,48 @@
     const modalContent = document.getElementById('modal-content');
     const closeModalBtn = document.getElementById('close-modal-btn');
 
+    function renderProjectTag(tag, compact = false) {
+      const sizeClasses = compact
+        ? 'px-1.5 py-1 text-[11px] sm:text-xs'
+        : 'px-2.5 py-1 text-xs';
+
+      return `
+        <span class="${sizeClasses} rounded-lg font-medium whitespace-nowrap bg-transparent border border-[#35A8CA] text-[#0C3345] hover:bg-[#DDF4FA] hover:text-[#0C3345] transition-colors duration-200">
+          ${tag}
+        </span>
+      `;
+    }
+
+    function renderProjectTags(project) {
+      const featuredTagCount = project.slug === 'bouygues-telecom'
+        ? 2
+        : project.slug === 'projets-fictifs'
+          ? 3
+          : 0;
+
+      if (featuredTagCount === 0) {
+        return `
+          <div class="flex flex-wrap gap-1.5">
+            ${project.tags.map(tag => renderProjectTag(tag)).join('')}
+          </div>
+        `;
+      }
+
+      const compact = project.slug === 'projets-fictifs';
+      const remainingTags = project.tags.slice(featureedTagCount);
+
+      return `
+        <div class="flex flex-nowrap gap-1.5 min-w-0">
+          ${project.tags.slice(0, featuredTagCount).map(tag => renderProjectTag(tag, compact)).join('')}
+        </div>
+        ${remainingTags.length > 0 ? `
+          <div class="flex flex-wrap gap-1.5 mt-1.5">
+            ${remainingTags.map(tag => renderProjectTag(tag)).join('')}
+          </div>
+        ` : ''}
+      `;
+    }
+
     /**
      * 2. AFFICHAGE DYNAMIQUE DES CARTES PROJETS
      */
@@ -683,12 +726,8 @@
 
             <!-- Tags & Bouton détails -->
             <div class="mt-6 pt-4 border-slate-100  flex items-end justify-between gap-2">
-              <div class="flex flex-wrap gap-1">
-                ${project.tags.map(tag => `
-                  <span class="px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap bg-transparent border border-[#35A8CA] text-[#0C3345] hover:bg-[#DDF4FA] hover:text-[#0C3345] transition-colors duration-200">
-                    ${tag}
-                  </span>
-                `).join('')}
+              <div class="min-w-0">
+                ${renderProjectTags(project)}
               </div>
 
               <span class="shrink-0 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 group-hover:underline mt-auto self-end">
