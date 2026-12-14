@@ -667,10 +667,11 @@
      */
     function renderProjects() {
       projectsGrid.innerHTML = projectsData.map(project => {
-        const featuredTagCount = {
-          'bouygues-telecom': 2,
-          'projets-fictifs': 3
-        }[project.slug] ?? 0;
+        const featuredTagCount = project.slug === 'bouygues-telecom'
+          ? 2
+          : project.slug === 'projets-fictifs'
+            ? 3
+            : 0;
         const compactTags = project.slug === 'projets-fictifs';
         const featuredTags = project.tags.slice(0, featuredTagCount);
         const remainingTags = project.tags.slice(featureedTagCount);
