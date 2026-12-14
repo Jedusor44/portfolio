@@ -658,17 +658,7 @@
      * 2. AFFICHAGE DYNAMIQUE DES CARTES PROJETS
      */
     function renderProjects() {
-      projectsGrid.innerHTML = projectsData.map(project => {
-        const featuredTagCount = project.slug === 'bouygues-telecom'
-          ? 2
-          : project.slug === 'projets-fictifs'
-            ? 3
-            : 0;
-        const compactTags = project.slug === 'projets-fictifs';
-        const featuredTags = project.tags.slice(0, featuredTagCount);
-        const remainingTags = project.tags.slice(featureedTagCount);
-
-        return `
+      projectsGrid.innerHTML = projectsData.map(project => `
         <article class="group h-full rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
           <a href="projet.html?slug=${project.slug}" class="h-full flex flex-col" aria-label="Découvrir ${project.title}">
           <!-- Visuel du projet -->
@@ -694,25 +684,12 @@
 
             <!-- Tags & Bouton détails -->
             <div class="mt-6 pt-4 border-slate-100  flex items-end justify-between gap-2">
-              <div class="min-w-0">
-                ${featuredTagCount > 0 ? `
-                  <div class="flex flex-nowrap gap-1.5 min-w-0">
-                    ${featuredTags.map(tag => `
-                      <span class="${compactTags ? 'px-1.5 py-1 text-[11px] sm:text-xs' : 'px-2.5 py-1 text-xs'} rounded-lg font-medium whitespace-nowrap bg-transparent border border-[#35A8CA] text-[#0C3345] hover:bg-[#DDF4FA] hover:text-[#0C3345] transition-colors duration-200">
-                        ${tag}
-                      </span>
-                    `).join('')}
-                  </div>
-                ` : ''}
-                ${remainingTags.length > 0 ? `
-                  <div class="flex flex-wrap gap-1.5 ${featuredTagCount > 0 ? 'mt-1.5' : ''}">
-                    ${remainingTags.map(tag => `
-                      <span class="px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap bg-transparent border border-[#35A8CA] text-[#0C3345] hover:bg-[#DDF4FA] hover:text-[#0C3345] transition-colors duration-200">
-                        ${tag}
-                      </span>
-                    `).join('')}
-                  </div>
-                ` : ''}
+              <div class="flex flex-wrap gap-1.5">
+                ${project.tags.map(tag => `
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-transparent border border-[#35A8CA] text-[#0C3345] hover:bg-[#DDF4FA] hover:text-[#0C3345] transition-colors duration-200">
+                    ${tag}
+                  </span>
+                `).join('')}
               </div>
 
               <span class="shrink-0 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 group-hover:underline mt-auto self-end">
@@ -725,8 +702,7 @@
           </div>
           </a>
         </article>
-      `;
-      }).join('');
+      `).join('');
     }
 
     /**
