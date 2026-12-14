@@ -196,7 +196,7 @@
       <div class="max-w-6xl mx-auto">
         
         <div class="mb-12 reveal">
-          <h2 class="font-editorial italic text-3xl sm:text-4xl font-bold text-slate-900 w-full">Projets récents</h2>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900">Projets récents</h2>
         </div>
 
         <!-- Grille des projets (générée dynamiquement par JavaScript) -->
@@ -617,7 +617,6 @@
     const projectsData = [
       {
         id: 1,
-        slug: "bouygues-telecom",
         title: "Bouygues Telecom",
         category: "UI & Contenu",
         summary: "Déclinaison d'interfaces digitales, landing pages et contenus pour l'écosystème web et e-commerce de Bouygues Telecom, avec exigence d'accessibilité.",
@@ -630,25 +629,23 @@
       },
       {
         id: 2,
-        slug: "maisons-du-monde",
-        title: "Maisons du Monde",
+        title: "Maisons Du Monde",
         category: "DA & Retail",
         summary: "Création et déclinaison de visuels print et digitaux pour événementialiser les collections et temps forts commerciaux selon la charte.",
         image: "./azerd.png",
-        tags: ["Retail", "Création de contenu", "Moodboard", "Vitrophanie", "Communiqué de presse"],
-        client: "Maisons du Monde",
+        tags: ["Création de contenu", "Vitrophanie", "Templatisation", "Communiqué de presse", "Moodboard"],
+        client: "Maisons Du Monde",
         year: "2025",
         fullText: "Maisons du Monde est un acteur fort du marché de l’ameublement et de la décoration. La marque propose de nombreuses collections sur leur site et en magasin, en suivant des périodes spécifiques et attractives tout au long de l’année. La mission consiste à réaliser du contenu visuel afin d'événementialiser ces animations commerciales et d’optimiser leur conception tout en prenant en compte leur charte graphique pour assurer la cohérence et la qualité dans les déploiements.",
         link: "#"
       },
       {
         id: 3,
-        slug: "projets-fictifs",
         title: "Projets fictifs",
         category: "Rebranding",
         summary: "Rebranding et exploration d'une nouvelle direction artistique pour la homepage de « Plantes pour tous » et « FC Nantes ».",
         image: "./azera.png",
-        tags: ["Rebranding", "Interface", "Accessibilité", "Direction artistique"],
+        tags: ["Interface", "Accessibilité", "Direction artistique", "Templatisation"],
         client: "Projets fictifs",
         year: "2025",
         fullText: "Rebranding, imaginer une nouvelle DA pour la homepage du site \"Plantes pour tous\" et \"FC Nantes\".",
@@ -666,19 +663,8 @@
      * 2. AFFICHAGE DYNAMIQUE DES CARTES PROJETS
      */
     function renderProjects() {
-      projectsGrid.innerHTML = projectsData.map(project => {
-        const featuredTagCount = project.slug === 'bouygues-telecom'
-          ? 2
-          : project.slug === 'projets-fictifs'
-            ? 3
-            : 0;
-        const compactTags = project.slug === 'projets-fictifs';
-        const featuredTags = project.tags.slice(0, featuredTagCount);
-        const remainingTags = project.tags.slice(featureedTagCount);
-
-        return `
-        <article class="group h-full rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
-          <a href="projet.html?slug=${project.slug}" class="h-full flex flex-col" aria-label="Découvrir ${project.title}">
+      projectsGrid.innerHTML = projectsData.map(project => `
+        <article class="group h-full rounded-3xl bg-white  border border-slate-200  overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
           <!-- Visuel du projet -->
           <div class="relative aspect-[16/10] overflow-hidden bg-slate-100 ">
             <img 
@@ -687,6 +673,9 @@
               alt="Visuel du projet ${project.title}"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/90  text-slate-900  backdrop-blur-sm">
+              ${project.category}
+            </span>
           </div>
 
           <!-- Contenu texte -->
@@ -701,40 +690,28 @@
             </div>
 
             <!-- Tags & Bouton détails -->
-            <div class="mt-6 pt-4 border-slate-100  flex items-end justify-between gap-2">
-              <div class="flex-1 min-w-0">
-                ${featuredTagCount > 0 ? `
-                  <div class="flex flex-nowrap gap-1.5 min-w-0">
-                    ${featuredTags.map(tag => `
-                      <span class="${compactTags ? 'px-1.5 py-1 text-[11px] sm:text-xs' : 'px-2.5 py-1 text-xs'} rounded-lg font-medium whitespace-nowrap bg-transparent border border-[#35A8CA] text-[#0C3345] hover:bg-[#DDF4FA] hover:text-[#0C3345] transition-colors duration-200">
-                        ${tag}
-                      </span>
-                    `).join('')}
-                  </div>
-                ` : ''}
-                ${remainingTags.length > 0 ? `
-                  <div class="flex flex-wrap gap-1.5 ${featuredTagCount > 0 ? 'mt-1.5' : ''}">
-                    ${remainingTags.map(tag => `
-                      <span class="px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap bg-transparent border border-[#35A8CA] text-[#0C3345] hover:bg-[#DDF4FA] hover:text-[#0C3345] transition-colors duration-200">
-                        ${tag}
-                      </span>
-                    `).join('')}
-                  </div>
-                ` : ''}
+            <div class="mt-6 pt-4 border-slate-100  flex items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                ${project.tags.map(tag => `
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#BEEFF9] text-[#007796] hover:bg-[#007796] hover:text-white transition-colors duration-200">
+                    ${tag}
+                  </span>
+                `).join('')}
               </div>
 
-              <span class="shrink-0 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 group-hover:underline mt-auto self-end">
-                Découvrir
+              <button
+                type="button"
+                onclick="openProjectModal(${project.id})"
+                class="shrink-0 inline-flex items-center gap-1 text-sm font-semibold text-brand-600  hover:underline">
+                Détails
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
                 </svg>
-              </span>
+              </button>
             </div>
           </div>
-          </a>
         </article>
-      `;
-      }).join('');
+      `).join('');
     }
 
     /**
